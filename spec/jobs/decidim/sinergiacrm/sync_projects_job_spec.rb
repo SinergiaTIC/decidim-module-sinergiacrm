@@ -33,6 +33,28 @@ module Decidim::Sinergiacrm
         expect(project.reload).to have_attributes(name: "Fake Project Alpha", synced_at: run_at)
       end
 
+      it "does not blank the name of an existing project" do
+        project = create(:sinergiacrm_project, organization:, sinergiacrm_id: alpha_id, name: "Alpha")
+        page = JSON.parse(sinergiacrm_api_fixture("project_page_1"))
+        page["data"].first["attributes"]["name"] = ""
+        stub_request(:get, "#{sinergiacrm_api_url}/V8/module/Project")
+          .with(query: { page: { number: "1", size: Decidim::Sinergiacrm.api[:page_size].to_s } })
+          .to_return(status: 200, body: page.to_json, headers: sinergiacrm_api_headers)
+
+        described_class.perform_now(organization)
+
+        expect(project.reload.name).to eq("Alpha")
+      end
+
+      it "locks the projects it stamps, so an overlapping run cannot overwrite a newer stamp" do
+        queries = []
+        ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") do
+          described_class.perform_now(organization)
+        end
+
+        expect(queries.grep(/FROM "decidim_sinergiacrm_projects".*FOR UPDATE/).size).to eq(2)
+      end
+
       it "does not enqueue another page" do
         expect { described_class.perform_now(organization) }.not_to have_enqueued_job(described_class)
       end

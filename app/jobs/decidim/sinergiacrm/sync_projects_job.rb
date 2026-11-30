@@ -10,11 +10,11 @@ module Decidim
       end
 
       def sync_record(organization, record, synced_at)
-        project = Project.find_or_initialize_by(organization:, sinergiacrm_id: record["id"])
-        project.update!(name: record.dig("attributes", "name"), synced_at: newer_synced_at(project, synced_at))
+        project = Project.lock.find_or_initialize_by(organization:, sinergiacrm_id: record["id"])
+        project.update!(name: record.dig("attributes", "name").presence || project.name, synced_at: newer_synced_at(project, synced_at))
       end
 
-      # A project the API user cannot list is kept while a relationship references it
+      # A project missing in the list is kept while a relationship still uses it
       def clean_up(organization, synced_at)
         references = ContactRelationship.where(ContactRelationship.arel_table[:project_id].eq(Project.arel_table[:id]))
 

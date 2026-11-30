@@ -2,7 +2,7 @@
 
 module Decidim
   module Sinergiacrm
-    # The relationship types are synchronized when the relationships job finishes.
+    # The relationship types job is enqueued by the relationships job when it finishes.
     class SyncAllJob < Decidim::ApplicationJob
       queue_as :default
 

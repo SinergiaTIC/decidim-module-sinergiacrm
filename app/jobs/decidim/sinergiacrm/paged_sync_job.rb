@@ -2,20 +2,20 @@
 
 module Decidim
   module Sinergiacrm
-    # Synchronizes a SinergiaCRM module page by page and removes the records
-    # that are gone after the last page.
+    # Copies a SinergiaCRM module page by page. After the last page it deletes
+    # the records that are no longer in SinergiaCRM.
     class PagedSyncJob < Decidim::ApplicationJob
       queue_as :default
 
-      # Parallel jobs may create the same project or contact at the same time
-      retry_on ActiveRecord::RecordNotUnique, wait: 5.seconds, attempts: 3
+      # Two jobs can save the same record at the same moment, then the page is retried
+      retry_on ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid, ActiveRecord::InvalidForeignKey
 
       retry_on Api::Error, wait: :polynomially_longer, attempts: 3 do |job, error|
         Rails.logger.error("SinergiaCRM #{job.class.name.demodulize} gave up: #{error.message}")
       end
 
       def perform(organization, page: 1, synced_at: nil)
-        # Whole seconds, so the timestamp is not changed by the job serialization
+        # In whole seconds, so the timestamp is the same in Ruby and in the database
         synced_at ||= Time.current.change(usec: 0)
         result = Api::Client.new.records(api_module, page:)
 
@@ -24,7 +24,7 @@ module Decidim
         end
 
         if page == 1 && result[:records].empty?
-          # A misconfigured API user sees nothing
+          # No records usually means the API user lacks permissions, so nothing is deleted
           Rails.logger.warn("SinergiaCRM #{api_module} returned no records for organization #{organization.id}, nothing deleted")
           after_run(organization)
         elsif page < result[:total_pages]
@@ -39,7 +39,7 @@ module Decidim
 
       def after_run(_organization); end
 
-      # Overlapping runs stamp the same records
+      # A record already stamped by a newer run keeps that stamp
       def newer_synced_at(record, synced_at)
         [record.synced_at, synced_at].compact.max
       end

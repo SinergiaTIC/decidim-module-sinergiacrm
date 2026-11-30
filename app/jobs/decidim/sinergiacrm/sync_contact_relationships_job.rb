@@ -11,7 +11,7 @@ module Decidim
 
       def sync_record(organization, record, synced_at)
         attributes = record["attributes"]
-        # Marked in SinergiaCRM to stay out of Decidim
+        # SinergiaCRM marks the relationships that must not be copied to Decidim
         return if ActiveModel::Type::Boolean.new.cast(attributes["decidim_excluded"])
 
         contact = sync_contact(organization, attributes, synced_at)
@@ -20,7 +20,7 @@ module Decidim
           return
         end
 
-        relationship = ContactRelationship.find_or_initialize_by(organization:, sinergiacrm_id: record["id"])
+        relationship = ContactRelationship.lock.find_or_initialize_by(organization:, sinergiacrm_id: record["id"])
         relationship.update!(
           contact:,
           project: sync_project(organization, attributes, synced_at),
@@ -36,7 +36,7 @@ module Decidim
         sinergiacrm_id = attributes["stic_contacts_relationships_contactscontacts_ida"]
         return if sinergiacrm_id.blank?
 
-        contact = Contact.find_or_initialize_by(organization:, sinergiacrm_id:)
+        contact = Contact.lock.find_or_initialize_by(organization:, sinergiacrm_id:)
         contact.update!(
           name: attributes["stic_contacts_relationships_contacts_name"].presence || contact.name,
           synced_at: newer_synced_at(contact, synced_at)
@@ -48,7 +48,7 @@ module Decidim
         sinergiacrm_id = attributes["stic_contacts_relationships_projectproject_ida"]
         return if sinergiacrm_id.blank?
 
-        project = Project.find_or_initialize_by(organization:, sinergiacrm_id:)
+        project = Project.lock.find_or_initialize_by(organization:, sinergiacrm_id:)
         project.update!(
           name: attributes["stic_contacts_relationships_project_name"].presence || project.name,
           synced_at: newer_synced_at(project, synced_at)

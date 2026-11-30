@@ -150,6 +150,15 @@ module Decidim::Sinergiacrm
         expect(relationships.find_by(sinergiacrm_id: member_id).relationship_type).to be_nil
       end
 
+      it "locks the records it stamps, so an overlapping run cannot overwrite a newer stamp" do
+        queries = []
+        ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") { perform }
+
+        %w(contact_relationships contacts projects).each do |table|
+          expect(queries).to include(a_string_matching(/FROM "decidim_sinergiacrm_#{table}".*FOR UPDATE/))
+        end
+      end
+
       it "keeps the newer stamp of a relationship and its contact" do
         contact = create(:sinergiacrm_contact, organization:, sinergiacrm_id: person_one_id, synced_at: 1.minute.from_now)
         relationship = create(:sinergiacrm_contact_relationship, organization:, contact:, sinergiacrm_id: member_id, synced_at: 1.minute.from_now)
