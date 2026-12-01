@@ -1,7 +1,79 @@
 ---
 en:
+  activerecord:
+    models:
+      decidim/sinergiacrm/contact:
+        one: Contact
+        other: Contacts
   decidim:
+    admin:
+      filters:
+        search_placeholder:
+          name_or_sinergiacrm_id_cont: Search %{collection} by name or SinergiaCRM
+            ID
+        sinergiacrm_contacts:
+          with_any_status:
+            label: Status
+            values:
+              active: Active
+              inactive: Inactive
+          with_relationship_type:
+            label: Membership type
+      menu:
+        sinergiacrm: SinergiaCRM
     sinergiacrm:
+      admin:
+        contacts:
+          index:
+            empty: There are no contacts. Synchronize with SinergiaCRM to import them.
+            name: Name
+            sinergiacrm_id: SinergiaCRM ID
+            status: Status
+            synced_at: Last synchronization
+            title: Contacts
+            view_relationships: View relationships
+          show:
+            active: Active
+            empty: This contact has no relationships.
+            end_date: End date
+            inactive: Inactive
+            project: Project
+            relationship_type: Membership type
+            start_date: Start date
+            status: Status
+            synced_at: Last synchronization
+            title: 'Contact: %{name}'
+        menu:
+          contacts: Contacts
+          projects: Projects
+          relationship_types: Membership Types
+        projects:
+          index:
+            empty: There are no projects. Synchronize with SinergiaCRM to import them.
+            name: Name
+            sinergiacrm_id: SinergiaCRM ID
+            synced_at: Last synchronization
+            title: Projects
+        relationship_types:
+          index:
+            empty: There are no membership types. Synchronize with SinergiaCRM to
+              import them.
+            key: Key
+            name: Name
+            synced_at: Last synchronization
+            title: Membership Types
+        shared:
+          header:
+            api_disabled: The SinergiaCRM API is not configured, so the data cannot
+              be synchronized. Ask the system administrator to set its credentials.
+            synchronize: Synchronize all with SinergiaCRM
+        status:
+          active: Active
+          inactive: Inactive
+        synchronizations:
+          create:
+            success: The synchronization with SinergiaCRM has started. The data will
+              be updated in a few minutes.
       login:
         admin_access: Administration access
         intro: To access the platform as a participant you must use your %{organization}

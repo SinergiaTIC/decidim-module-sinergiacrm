@@ -18,7 +18,7 @@ module Decidim
       scope :with_relationship_type, ->(*keys) { where(id: ContactRelationship.where(relationship_type: keys.flatten).select(:contact_id)) }
 
       def self.ransackable_attributes(_auth_object = nil)
-        %w(name sinergiacrm_id)
+        %w(name sinergiacrm_id synced_at)
       end
 
       def self.ransackable_associations(_auth_object = nil)
