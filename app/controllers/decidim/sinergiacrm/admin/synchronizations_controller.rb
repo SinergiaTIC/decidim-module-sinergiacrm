@@ -11,13 +11,13 @@ module Decidim
           if params[:contact_id]
             contact = Contact.where(organization: current_organization).find(params[:contact_id])
             Decidim::Sinergiacrm::SyncContactJob.perform_later(contact)
-            notice = I18n.t("synchronizations.create.contact_success", scope: "decidim.sinergiacrm.admin")
+            flash[:notice] = I18n.t("synchronizations.create.contact_success", scope: "decidim.sinergiacrm.admin")
           else
             Decidim::Sinergiacrm::SyncAllJob.perform_later(current_organization)
-            notice = I18n.t("synchronizations.create.success", scope: "decidim.sinergiacrm.admin")
+            flash[:notice] = I18n.t("synchronizations.create.success", scope: "decidim.sinergiacrm.admin")
           end
 
-          redirect_back_or_to contacts_path, notice:
+          redirect_back_or_to contacts_path
         end
       end
     end

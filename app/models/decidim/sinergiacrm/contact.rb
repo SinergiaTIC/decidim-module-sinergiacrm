@@ -6,16 +6,16 @@ module Decidim
     class Contact < ApplicationRecord
       include Decidim::FilterableResource
 
-      belongs_to :organization, class_name: "Decidim::Organization", foreign_key: "decidim_organization_id"
+      belongs_to :organization, foreign_key: "decidim_organization_id", class_name: "Decidim::Organization"
 
       has_many :contact_relationships, class_name: "Decidim::Sinergiacrm::ContactRelationship", dependent: :destroy
 
-      validates :sinergiacrm_id, presence: true, uniqueness: { scope: :decidim_organization_id }
+      validates :sinergiacrm_id, presence: true, uniqueness: { scope: :organization }
 
       scope :active, -> { where(id: ContactRelationship.active.select(:contact_id)) }
       scope :inactive, -> { where.not(ContactRelationship.active.where(ContactRelationship.arel_table[:contact_id].eq(arel_table[:id])).arel.exists) }
       scope_search_multi :with_any_status, [:active, :inactive]
-      scope :with_relationship_type, ->(*keys) { where(id: ContactRelationship.where(relationship_type: keys.flatten).select(:contact_id)) }
+      scope :with_any_relationship_type, ->(*keys) { where(id: ContactRelationship.where(relationship_type: keys.flatten).select(:contact_id)) }
 
       def self.ransackable_attributes(_auth_object = nil)
         %w(name sinergiacrm_id synced_at)
@@ -26,7 +26,7 @@ module Decidim
       end
 
       def self.ransackable_scopes(_auth_object = nil)
-        [:with_any_status, :with_relationship_type]
+        [:with_any_status, :with_any_relationship_type]
       end
 
       # A contact is active when it has at least one active relationship.

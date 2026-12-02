@@ -4,7 +4,7 @@ module Decidim
   module Sinergiacrm
     # Copies a SinergiaCRM module page by page. After the last page it deletes
     # the records that are no longer in SinergiaCRM.
-    class PagedSyncJob < Decidim::ApplicationJob
+    class PagedSyncJob < ApplicationJob
       queue_as :default
 
       # Two jobs can save the same record at the same moment, then the page is retried

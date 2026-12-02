@@ -4,7 +4,7 @@ module Decidim
   module Sinergiacrm
     # Saves the options of the SinergiaCRM `relationship_type` field, plus any
     # type used by a relationship that is missing from them.
-    class SyncRelationshipTypesJob < Decidim::ApplicationJob
+    class SyncRelationshipTypesJob < ApplicationJob
       queue_as :default
 
       # Two of these jobs can save the same type at the same moment, then the job is retried

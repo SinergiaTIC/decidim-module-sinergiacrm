@@ -2,8 +2,8 @@
 
 module Decidim
   module Sinergiacrm
-    # The relationship types job is enqueued by the relationships job when it finishes.
-    class SyncAllJob < Decidim::ApplicationJob
+    # Starts the synchronization of all the SinergiaCRM data of an organization.
+    class SyncAllJob < ApplicationJob
       queue_as :default
 
       def perform(organization)

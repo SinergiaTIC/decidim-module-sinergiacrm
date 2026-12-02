@@ -84,7 +84,7 @@ module Decidim
         end
       end
 
-      describe ".with_relationship_type" do
+      describe ".with_any_relationship_type" do
         let!(:member) { create(:sinergiacrm_contact, organization:) }
         let!(:volunteer) { create(:sinergiacrm_contact, organization:) }
 
@@ -94,11 +94,11 @@ module Decidim
         end
 
         it "returns each contact with a relationship of the type once" do
-          expect(described_class.with_relationship_type("member")).to contain_exactly(member)
+          expect(described_class.with_any_relationship_type("member")).to contain_exactly(member)
         end
 
         it "accepts several keys through ransack" do
-          expect(described_class.ransack(with_relationship_type: %w(member volunteer)).result).to contain_exactly(member, volunteer)
+          expect(described_class.ransack(with_any_relationship_type: %w(member volunteer)).result).to contain_exactly(member, volunteer)
         end
 
         # Decidim disables Ransack's boolean casting of scope arguments (sanitize_custom_scope_booleans)
@@ -112,8 +112,8 @@ module Decidim
           end
 
           it "filters by the key through ransack" do
-            expect(described_class.ransack(with_relationship_type: "1").result).to contain_exactly(numeric)
-            expect(described_class.ransack(with_relationship_type: "false").result).to contain_exactly(negative)
+            expect(described_class.ransack(with_any_relationship_type: "1").result).to contain_exactly(numeric)
+            expect(described_class.ransack(with_any_relationship_type: "false").result).to contain_exactly(negative)
           end
         end
       end

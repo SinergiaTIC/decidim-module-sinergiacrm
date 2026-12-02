@@ -89,6 +89,13 @@ describe "Admin" do
 
     let(:resource_controller) { Decidim::Sinergiacrm::Admin::ContactsController }
 
+    it "tells when no contact matches the search" do
+      search_by_text("Nobody")
+
+      expect(page).to have_content("There are no contacts matching the search criteria.")
+      expect(page).to have_no_content("Synchronize with SinergiaCRM to import them")
+    end
+
     it "searches by name and SinergiaCRM ID" do
       search_by_text("jane")
 

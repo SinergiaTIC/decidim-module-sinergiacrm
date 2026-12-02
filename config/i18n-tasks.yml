@@ -17,10 +17,9 @@ search:
     - "*.erb"
     - "*.deface"
 
-# Keys built dynamically by Rails (model names) and by Decidim::Admin::FilterableHelper
 ignore_unused:
   - "activerecord.models.decidim/sinergiacrm/contact.*"
-  - "decidim.admin.filters.search_placeholder.*"
+  - "decidim.admin.filters.search_placeholder.name_or_sinergiacrm_id_cont"
   - "decidim.admin.filters.sinergiacrm_contacts.*"
 
 ignore_missing:

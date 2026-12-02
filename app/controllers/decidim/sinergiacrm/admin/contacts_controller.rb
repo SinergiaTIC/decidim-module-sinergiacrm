@@ -5,9 +5,11 @@ module Decidim
     module Admin
       # Lists the contacts synchronized from SinergiaCRM and shows their relationships.
       class ContactsController < Decidim::Sinergiacrm::Admin::ApplicationController
-        include Decidim::Admin::Filterable
+        include Decidim::Sinergiacrm::Admin::Contacts::Filterable
 
         helper_method :contacts, :contact, :contact_relationships, :contact_name, :relationship_type_name
+
+        before_action :set_contact_breadcrumb_item, only: :show
 
         def index
           enforce_permission_to :read, :sinergiacrm
@@ -15,15 +17,17 @@ module Decidim
 
         def show
           enforce_permission_to :read, :sinergiacrm
+        end
 
+        private
+
+        def set_contact_breadcrumb_item
           controller_breadcrumb_items << {
             label: contact_name(contact),
             url: contact_path(contact),
             active: true
           }
         end
-
-        private
 
         def contacts
           @contacts ||= filtered_collection
@@ -51,33 +55,6 @@ module Decidim
 
         def organization_contacts
           Contact.where(organization: current_organization)
-        end
-
-        def base_query
-          organization_contacts.preload(:contact_relationships).order(:name, :id)
-        end
-
-        def search_field_predicate
-          :name_or_sinergiacrm_id_cont
-        end
-
-        def filters
-          [:with_any_status, :with_relationship_type]
-        end
-
-        def filters_with_values
-          {
-            with_any_status: %w(active inactive),
-            with_relationship_type: relationship_type_names.keys
-          }
-        end
-
-        def dynamically_translated_filters
-          [:with_relationship_type]
-        end
-
-        def translated_with_relationship_type(key)
-          relationship_type_name(key)
         end
       end
     end

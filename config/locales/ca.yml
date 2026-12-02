@@ -11,13 +11,13 @@ ca:
         search_placeholder:
           name_or_sinergiacrm_id_cont: Cercar %{collection} per nom o ID de SinergiaCRM
         sinergiacrm_contacts:
+          with_any_relationship_type:
+            label: Tipus de membre
           with_any_status:
             label: Estat
             values:
               active: Actiu
               inactive: Inactiu
-          with_relationship_type:
-            label: Tipus de membre
       menu:
         sinergiacrm: SinergiaCRM
     sinergiacrm:
@@ -25,6 +25,8 @@ ca:
         contacts:
           index:
             empty: No hi ha contactes. Sincronitza amb SinergiaCRM per importar-los.
+            empty_filters: No hi ha contactes que coincideixin amb els criteris de
+              cerca.
             name: Nom
             sinergiacrm_id: ID de SinergiaCRM
             status: Estat
@@ -77,7 +79,7 @@ ca:
             success: La sincronització amb SinergiaCRM s'ha iniciat. Les dades s'actualitzaran
               d'aquí a uns minuts.
       login:
-        admin_access: Accés administració
+        admin_access: Accés d'administració
         intro: Per accedir a la plataforma com a participant has d'usar el teu compte
           de %{organization}
         log_in: Iniciar sessió amb SinergiaCRM

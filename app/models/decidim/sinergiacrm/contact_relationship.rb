@@ -5,11 +5,11 @@ module Decidim
     # A relationship of a contact synchronized from SinergiaCRM. It has a type
     # (member, volunteer...), and may be linked to a project.
     class ContactRelationship < ApplicationRecord
-      belongs_to :organization, class_name: "Decidim::Organization", foreign_key: "decidim_organization_id"
+      belongs_to :organization, foreign_key: "decidim_organization_id", class_name: "Decidim::Organization"
       belongs_to :contact, class_name: "Decidim::Sinergiacrm::Contact"
       belongs_to :project, class_name: "Decidim::Sinergiacrm::Project", optional: true
 
-      validates :sinergiacrm_id, presence: true, uniqueness: { scope: :decidim_organization_id }
+      validates :sinergiacrm_id, presence: true, uniqueness: { scope: :organization }
       validate :contact_and_project_in_the_same_organization
 
       scope :active, -> { where(active: true) }

@@ -1,1 +1,5 @@
-<span class="<%= synced_at < 1.week.ago ? "text-warning" : "text-success" %>"><%= l synced_at, format: :decidim_short %></span>
+<% if synced_at < 1.week.ago %>
+  <span class="label warning !text-sm"><%= l synced_at, format: :decidim_short %></span>
+<% else %>
+  <%= l synced_at, format: :decidim_short %>
+<% end %>

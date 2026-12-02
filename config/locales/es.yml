@@ -11,13 +11,13 @@ es:
         search_placeholder:
           name_or_sinergiacrm_id_cont: Buscar %{collection} por nombre o ID de SinergiaCRM
         sinergiacrm_contacts:
+          with_any_relationship_type:
+            label: Tipo de miembro
           with_any_status:
             label: Estado
             values:
               active: Activo
               inactive: Inactivo
-          with_relationship_type:
-            label: Tipo de miembro
       menu:
         sinergiacrm: SinergiaCRM
     sinergiacrm:
@@ -25,6 +25,7 @@ es:
         contacts:
           index:
             empty: No hay contactos. Sincroniza con SinergiaCRM para importarlos.
+            empty_filters: No hay contactos que coincidan con los criterios de búsqueda.
             name: Nombre
             sinergiacrm_id: ID de SinergiaCRM
             status: Estado
@@ -77,7 +78,7 @@ es:
             success: La sincronización con SinergiaCRM se ha iniciado. Los datos se
               actualizarán en unos minutos.
       login:
-        admin_access: Acceso administración
+        admin_access: Acceso de administración
         intro: Para acceder a la plataforma como participante tienes que usar tu cuenta
           de %{organization}
         log_in: Iniciar sesión con SinergiaCRM

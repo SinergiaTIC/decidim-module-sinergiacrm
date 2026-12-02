@@ -12,13 +12,13 @@ en:
           name_or_sinergiacrm_id_cont: Search %{collection} by name or SinergiaCRM
             ID
         sinergiacrm_contacts:
+          with_any_relationship_type:
+            label: Membership type
           with_any_status:
             label: Status
             values:
               active: Active
               inactive: Inactive
-          with_relationship_type:
-            label: Membership type
       menu:
         sinergiacrm: SinergiaCRM
     sinergiacrm:
@@ -26,6 +26,7 @@ en:
         contacts:
           index:
             empty: There are no contacts. Synchronize with SinergiaCRM to import them.
+            empty_filters: There are no contacts matching the search criteria.
             name: Name
             sinergiacrm_id: SinergiaCRM ID
             status: Status
