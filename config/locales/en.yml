@@ -30,6 +30,7 @@ en:
             sinergiacrm_id: SinergiaCRM ID
             status: Status
             synced_at: Last synchronization
+            synchronize: Synchronize
             title: Contacts
             view_relationships: View relationships
           show:
@@ -72,6 +73,8 @@ en:
           inactive: Inactive
         synchronizations:
           create:
+            contact_success: The synchronization of the contact with SinergiaCRM has
+              started. Its data will be updated in a few minutes.
             success: The synchronization with SinergiaCRM has started. The data will
               be updated in a few minutes.
       login:

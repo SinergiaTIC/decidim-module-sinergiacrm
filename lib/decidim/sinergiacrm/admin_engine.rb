@@ -15,7 +15,9 @@ module Decidim
         extend Decidim::Routes::LocaleRedirects
 
         constraints(->(request) { Decidim::Admin::OrganizationDashboardConstraint.new(request).matches? }) do
-          resources :contacts, only: [:index, :show]
+          resources :contacts, only: [:index, :show] do
+            resource :synchronization, only: :create
+          end
           resources :relationship_types, only: :index
           resources :projects, only: :index
           resource :synchronization, only: :create

@@ -29,6 +29,7 @@ ca:
             sinergiacrm_id: ID de SinergiaCRM
             status: Estat
             synced_at: Última sincronització
+            synchronize: Sincronitzar
             title: Contactes
             view_relationships: Veure les relacions
           show:
@@ -71,6 +72,8 @@ ca:
           inactive: Inactiu
         synchronizations:
           create:
+            contact_success: La sincronització del contacte amb SinergiaCRM s'ha iniciat.
+              Les seves dades s'actualitzaran d'aquí a uns minuts.
             success: La sincronització amb SinergiaCRM s'ha iniciat. Les dades s'actualitzaran
               d'aquí a uns minuts.
       login:

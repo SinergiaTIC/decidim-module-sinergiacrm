@@ -20,7 +20,7 @@
                 <%= project.name %>
               </td>
               <td data-label="<%= t(".synced_at") %>">
-                <%= l project.synced_at, format: :decidim_short %>
+                <%= render "decidim/sinergiacrm/admin/shared/synced_at", synced_at: project.synced_at %>
               </td>
             </tr>
           <% end %>

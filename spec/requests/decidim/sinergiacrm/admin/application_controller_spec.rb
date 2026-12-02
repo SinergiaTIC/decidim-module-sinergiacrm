@@ -14,7 +14,8 @@ describe Decidim::Sinergiacrm::Admin::ApplicationController do
     "a contact" => -> { get decidim_admin_sinergiacrm.contact_path(contact) },
     "the projects" => -> { get decidim_admin_sinergiacrm.projects_path },
     "the membership types" => -> { get decidim_admin_sinergiacrm.relationship_types_path },
-    "the synchronization" => -> { post decidim_admin_sinergiacrm.synchronization_path }
+    "the synchronization" => -> { post decidim_admin_sinergiacrm.synchronization_path },
+    "the synchronization of a contact" => -> { post decidim_admin_sinergiacrm.contact_synchronization_path(contact) }
   }
 
   before do
@@ -31,6 +32,7 @@ describe Decidim::Sinergiacrm::Admin::ApplicationController do
         expect(response).to redirect_to(public_send(location)) if location
         expect(flash[:alert]).to eq(alert && I18n.t(alert))
         expect(Decidim::Sinergiacrm::SyncAllJob).not_to have_been_enqueued
+        expect(Decidim::Sinergiacrm::SyncContactJob).not_to have_been_enqueued
       end
     end
   end

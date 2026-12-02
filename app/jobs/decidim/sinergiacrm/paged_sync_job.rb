@@ -28,7 +28,8 @@ module Decidim
           Rails.logger.warn("SinergiaCRM #{api_module} returned no records for organization #{organization.id}, nothing deleted")
           after_run(organization)
         elsif page < result[:total_pages]
-          self.class.perform_later(organization, page: page + 1, synced_at:)
+          # The next page gets the same first argument as this one
+          self.class.perform_later(arguments.first, page: page + 1, synced_at:)
         else
           clean_up(organization, synced_at)
           after_run(organization)

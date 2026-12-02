@@ -56,4 +56,42 @@ describe Decidim::Sinergiacrm::Admin::SynchronizationsController do
       end
     end
   end
+
+  describe "one contact" do
+    subject { post decidim_admin_sinergiacrm.contact_synchronization_path(contact), headers: { "HTTP_REFERER" => referer } }
+
+    let(:contact) { create(:sinergiacrm_contact, organization:) }
+    let(:referer) { "http://#{organization.host}#{decidim_admin_sinergiacrm.contacts_path}" }
+
+    it "enqueues the synchronization of the contact and goes back" do
+      expect { subject }.to have_enqueued_job(Decidim::Sinergiacrm::SyncContactJob).with(contact).exactly(:once)
+      expect(Decidim::Sinergiacrm::SyncAllJob).not_to have_been_enqueued
+
+      expect(response).to redirect_to(referer)
+      expect(flash[:notice]).to eq("The synchronization of the contact with SinergiaCRM has started. Its data will be updated in a few minutes.")
+    end
+
+    context "with a contact of another organization" do
+      let(:contact) { create(:sinergiacrm_contact) }
+
+      it "is not found and enqueues nothing" do
+        subject
+
+        expect(response).to have_http_status(:not_found)
+        expect(Decidim::Sinergiacrm::SyncContactJob).not_to have_been_enqueued
+        expect(Decidim::Sinergiacrm::SyncAllJob).not_to have_been_enqueued
+      end
+    end
+
+    context "when the API is disabled" do
+      before { allow(Decidim::Sinergiacrm).to receive(:api).and_return(Decidim::Sinergiacrm.api.merge(enabled: false)) }
+
+      it "does not enqueue the synchronization and goes back with an alert" do
+        expect { subject }.not_to have_enqueued_job(Decidim::Sinergiacrm::SyncContactJob)
+
+        expect(response).to redirect_to(referer)
+        expect(flash[:alert]).to eq(I18n.t("decidim.core.actions.unauthorized"))
+      end
+    end
+  end
 end

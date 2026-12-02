@@ -113,6 +113,8 @@ The task synchronizes all the organizations, so it can be scheduled, for example
 0 3 * * * cd /path/to/your/app && RAILS_ENV=production bin/rails decidim_sinergiacrm:sync
 ```
 
+A single contact can be synchronized with the "Synchronize" action in the contacts list.
+
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/SinergiaTIC/decidim-module-sinergiacrm.

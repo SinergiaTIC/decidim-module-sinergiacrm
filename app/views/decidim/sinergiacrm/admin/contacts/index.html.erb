@@ -23,10 +23,10 @@
                 <%= link_to contact_name(contact), contact_path(contact) %>
               </td>
               <td data-label="<%= t(".status") %>">
-                <%= contact.active? ? t("decidim.sinergiacrm.admin.status.active") : t("decidim.sinergiacrm.admin.status.inactive") %>
+                <%= render "decidim/sinergiacrm/admin/shared/status", active: contact.active?, label: contact.active? ? t("decidim.sinergiacrm.admin.status.active") : t("decidim.sinergiacrm.admin.status.inactive") %>
               </td>
               <td data-label="<%= t(".synced_at") %>">
-                <%= l contact.synced_at, format: :decidim_short %>
+                <%= render "decidim/sinergiacrm/admin/shared/synced_at", synced_at: contact.synced_at %>
               </td>
               <td data-label="<%= t("decidim.admin.actions.actions") %>" class="table-list__actions">
                 <button type="button" data-controller="dropdown" data-target="actions-contact-<%= contact.id %>" aria-label="<%= t("decidim.admin.actions.actions_label", resource: contact_name(contact)) %>">
@@ -41,6 +41,14 @@
                         <%= t(".view_relationships") %>
                       <% end %>
                     </li>
+                    <% if allowed_to?(:sync, :sinergiacrm) %>
+                      <li class="dropdown__item">
+                        <%= link_to contact_synchronization_path(contact), method: :post, class: "dropdown__button" do %>
+                          <%= icon "refresh-line" %>
+                          <%= t(".synchronize") %>
+                        <% end %>
+                      </li>
+                    <% end %>
                   </ul>
                 </div>
               </td>

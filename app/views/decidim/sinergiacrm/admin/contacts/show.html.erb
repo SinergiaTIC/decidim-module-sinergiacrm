@@ -23,7 +23,7 @@
                 <%= relationship.project&.name %>
               </td>
               <td data-label="<%= t(".status") %>">
-                <%= relationship.active? ? t(".active") : t(".inactive") %>
+                <%= render "decidim/sinergiacrm/admin/shared/status", active: relationship.active?, label: relationship.active? ? t(".active") : t(".inactive") %>
               </td>
               <td data-label="<%= t(".start_date") %>">
                 <%= l(relationship.start_date, format: :decidim_short) if relationship.start_date %>
@@ -32,7 +32,7 @@
                 <%= l(relationship.end_date, format: :decidim_short) if relationship.end_date %>
               </td>
               <td data-label="<%= t(".synced_at") %>">
-                <%= l relationship.synced_at, format: :decidim_short %>
+                <%= render "decidim/sinergiacrm/admin/shared/synced_at", synced_at: relationship.synced_at %>
               </td>
             </tr>
           <% end %>

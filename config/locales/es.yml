@@ -29,6 +29,7 @@ es:
             sinergiacrm_id: ID de SinergiaCRM
             status: Estado
             synced_at: Última sincronización
+            synchronize: Sincronizar
             title: Contactos
             view_relationships: Ver las relaciones
           show:
@@ -71,6 +72,8 @@ es:
           inactive: Inactivo
         synchronizations:
           create:
+            contact_success: La sincronización del contacto con SinergiaCRM se ha
+              iniciado. Sus datos se actualizarán en unos minutos.
             success: La sincronización con SinergiaCRM se ha iniciado. Los datos se
               actualizarán en unos minutos.
       login:

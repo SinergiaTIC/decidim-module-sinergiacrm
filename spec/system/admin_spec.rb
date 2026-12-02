@@ -146,6 +146,17 @@ describe "Admin" do
     expect(page).to have_content("31/12/2023")
   end
 
+  it "synchronizes one contact from the actions" do
+    within("tr", text: "John Doe") do
+      click_on "Actions for John Doe", enable_aria_label: true
+      click_on "Synchronize"
+    end
+
+    expect(page).to have_content("The synchronization of the contact with SinergiaCRM has started")
+    expect(page).to have_content("SinergiaCRM / Contacts", normalize_ws: true)
+    expect(Decidim::Sinergiacrm::SyncContactJob).to have_been_enqueued.with(inactive_contact)
+  end
+
   it "lists the membership types of the organization" do
     create(:sinergiacrm_relationship_type, key: "alien_key", name: "Alien type")
     click_on "Membership Types"
@@ -206,6 +217,15 @@ describe "Admin" do
     it "warns that the API is not configured and hides the button" do
       expect(page).to have_content("The SinergiaCRM API is not configured")
       expect(page).to have_no_link("Synchronize all with SinergiaCRM")
+    end
+
+    it "hides the synchronization of a contact in the actions" do
+      within("tr", text: "John Doe") do
+        click_on "Actions for John Doe", enable_aria_label: true
+
+        expect(page).to have_link("View relationships")
+        expect(page).to have_no_link("Synchronize")
+      end
     end
   end
 
