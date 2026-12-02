@@ -52,7 +52,16 @@ module Decidim::Sinergiacrm
           described_class.perform_now(organization)
         end
 
-        expect(queries.grep(/FROM "decidim_sinergiacrm_projects".*FOR UPDATE/).size).to eq(2)
+        expect(queries.grep(/FROM "decidim_sinergiacrm_projects".*"sinergiacrm_id" =.*FOR UPDATE/).size).to eq(2)
+      end
+
+      it "locks the stale projects it deletes" do
+        queries = []
+        ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") do
+          described_class.perform_now(organization)
+        end
+
+        expect(queries).to include(a_string_matching(/FROM "decidim_sinergiacrm_projects".*"synced_at" <.*FOR UPDATE/))
       end
 
       it "does not enqueue another page" do
@@ -72,6 +81,18 @@ module Decidim::Sinergiacrm
         relationship = create(:sinergiacrm_contact_relationship, organization:, project: unlisted)
 
         described_class.perform_now(organization)
+
+        expect(relationship.reload.project).to eq(unlisted)
+      end
+
+      it "keeps a project that a relationship starts using after the stale projects are read" do
+        unlisted = create(:sinergiacrm_project, organization:, synced_at: 1.day.ago)
+        relationship = build(:sinergiacrm_contact_relationship, organization:, project: unlisted)
+        stale_read = /FROM "decidim_sinergiacrm_projects".*"synced_at" <.*FOR UPDATE/
+
+        ActiveSupport::Notifications.subscribed(->(*args) { relationship.save! if args.last[:sql].match?(stale_read) }, "sql.active_record") do
+          described_class.perform_now(organization)
+        end
 
         expect(relationship.reload.project).to eq(unlisted)
       end

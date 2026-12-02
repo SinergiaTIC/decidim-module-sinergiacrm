@@ -148,6 +148,17 @@ module Decidim::Sinergiacrm
       expect(Contact.exists?(contact.id)).to be(false)
     end
 
+    it "locks the contact it deletes, so a contact stamped by another run in the meantime is kept" do
+      first_page["data"].each { |record| record["attributes"]["decidim_excluded"] = "1" }
+      stub_contact_page(1, first_page)
+
+      queries = []
+      ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") { perform }
+
+      expect(queries).to include(a_string_matching(/FROM "decidim_sinergiacrm_contacts".*"synced_at" <.*FOR UPDATE/))
+      expect(Contact.exists?(contact.id)).to be(false)
+    end
+
     it "does not enqueue the relationship types job" do
       expect { described_class.perform_now(contact) }.not_to have_enqueued_job(SyncRelationshipTypesJob)
     end

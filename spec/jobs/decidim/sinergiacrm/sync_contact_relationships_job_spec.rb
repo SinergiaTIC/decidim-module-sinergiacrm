@@ -283,6 +283,16 @@ module Decidim::Sinergiacrm
         expect(contacts.pluck(:sinergiacrm_id)).to contain_exactly(person_one_id, person_two_id)
       end
 
+      it "locks the stale contacts it deletes, so a contact stamped by another run in the meantime is kept" do
+        queries = []
+        ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") do
+          perform_enqueued_jobs { described_class.perform_later(organization) }
+        end
+
+        expect(queries).to include(a_string_matching(/FROM "decidim_sinergiacrm_contacts".*"synced_at" <.*FOR UPDATE/))
+        expect(Contact.exists?(stale_contact.id)).to be(false)
+      end
+
       it "retries a failing page and deletes nothing" do
         stub_sinergiacrm_api_page("stic_Contacts_Relationships", 2, "error_400", status: 400)
 

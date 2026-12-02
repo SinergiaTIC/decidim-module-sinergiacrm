@@ -19,7 +19,7 @@ module Decidim
 
       def clean_up(organization, synced_at)
         ContactRelationship.where(organization:, contact: @contact, synced_at: ...synced_at).delete_all
-        Contact.where(organization:, id: @contact.id, synced_at: ...synced_at).destroy_all
+        ApplicationRecord.transaction { Contact.lock.where(organization:, id: @contact.id, synced_at: ...synced_at).destroy_all }
       end
 
       def after_run(_organization); end

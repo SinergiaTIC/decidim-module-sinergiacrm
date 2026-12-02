@@ -58,7 +58,8 @@ module Decidim
 
       def clean_up(organization, synced_at)
         ContactRelationship.where(organization:, synced_at: ...synced_at).delete_all
-        Contact.where(organization:, synced_at: ...synced_at).destroy_all
+        # Locked, so a contact stamped by another run in the meantime is kept
+        ApplicationRecord.transaction { Contact.lock.where(organization:, synced_at: ...synced_at).destroy_all }
       end
 
       def after_run(organization)
