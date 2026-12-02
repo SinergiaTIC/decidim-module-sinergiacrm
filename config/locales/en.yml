@@ -21,6 +21,45 @@ en:
               inactive: Inactive
       menu:
         sinergiacrm: SinergiaCRM
+    authorization_handlers:
+      admin:
+        sinergiacrm_membership:
+          help:
+          - Participants log in with their SinergiaCRM account and their contact must
+            be synchronized in this organization.
+          - Participants are authorized while their contact has at least one active
+            relationship.
+        sinergiacrm_projects:
+          help:
+          - Participants log in with their SinergiaCRM account and their contact must
+            be synchronized in this organization.
+          - Participants are authorized while their contact has an active relationship
+            in any of the projects configured in the permissions.
+          - If no project is configured, any active relationship is enough.
+        sinergiacrm_relationship_types:
+          help:
+          - Participants log in with their SinergiaCRM account and their contact must
+            be synchronized in this organization.
+          - Participants are authorized while their contact has an active relationship
+            of any of the membership types configured in the permissions.
+          - If no membership type is configured, any active relationship is enough.
+      sinergiacrm_membership:
+        explanation: Verify that you have an active relationship in SinergiaCRM
+        fields:
+          contact_id: SinergiaCRM contact
+        name: SinergiaCRM Membership
+      sinergiacrm_projects:
+        explanation: Verify that you take part in projects in SinergiaCRM
+        fields:
+          contact_id: SinergiaCRM contact
+          projects: Projects
+        name: SinergiaCRM Projects
+      sinergiacrm_relationship_types:
+        explanation: Verify your membership types in SinergiaCRM
+        fields:
+          contact_id: SinergiaCRM contact
+          relationship_types: Membership types
+        name: SinergiaCRM Membership Types
     sinergiacrm:
       admin:
         contacts:
@@ -84,3 +123,9 @@ en:
         intro: To access the platform as a participant you must use your %{organization}
           account
         log_in: Log in with SinergiaCRM
+      verifications:
+        errors:
+          contact_not_found: Your SinergiaCRM contact was not found. Log in with your
+            SinergiaCRM account and try again, or contact the organization.
+        unauthorized: Your relationship with SinergiaCRM does not allow you to perform
+          this action.

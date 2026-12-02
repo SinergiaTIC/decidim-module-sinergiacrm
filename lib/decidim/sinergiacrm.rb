@@ -4,6 +4,7 @@ require "decidim/sinergiacrm/admin"
 require "decidim/sinergiacrm/api"
 require "decidim/sinergiacrm/engine"
 require "decidim/sinergiacrm/admin_engine"
+require "decidim/sinergiacrm/verifications"
 require "decidim/sinergiacrm/version"
 
 module Decidim

@@ -20,6 +20,45 @@ es:
               inactive: Inactivo
       menu:
         sinergiacrm: SinergiaCRM
+    authorization_handlers:
+      admin:
+        sinergiacrm_membership:
+          help:
+          - Las personas participantes inician sesión con su cuenta de SinergiaCRM
+            y su contacto debe estar sincronizado en esta organización.
+          - Quedan autorizadas mientras su contacto tenga al menos una relación activa.
+        sinergiacrm_projects:
+          help:
+          - Las personas participantes inician sesión con su cuenta de SinergiaCRM
+            y su contacto debe estar sincronizado en esta organización.
+          - Quedan autorizadas mientras su contacto tenga una relación activa en alguno
+            de los proyectos configurados en los permisos.
+          - Si no se configura ningún proyecto, basta con cualquier relación activa.
+        sinergiacrm_relationship_types:
+          help:
+          - Las personas participantes inician sesión con su cuenta de SinergiaCRM
+            y su contacto debe estar sincronizado en esta organización.
+          - Quedan autorizadas mientras su contacto tenga una relación activa de alguno
+            de los tipos de miembro configurados en los permisos.
+          - Si no se configura ningún tipo de miembro, basta con cualquier relación
+            activa.
+      sinergiacrm_membership:
+        explanation: Verifica que tienes una relación activa en SinergiaCRM
+        fields:
+          contact_id: Contacto de SinergiaCRM
+        name: Miembros de SinergiaCRM
+      sinergiacrm_projects:
+        explanation: Verifica que participas en proyectos en SinergiaCRM
+        fields:
+          contact_id: Contacto de SinergiaCRM
+          projects: Proyectos
+        name: Proyectos de SinergiaCRM
+      sinergiacrm_relationship_types:
+        explanation: Verifica tus tipos de miembro en SinergiaCRM
+        fields:
+          contact_id: Contacto de SinergiaCRM
+          relationship_types: Tipos de miembro
+        name: Tipos de miembro de SinergiaCRM
     sinergiacrm:
       admin:
         contacts:
@@ -83,3 +122,9 @@ es:
         intro: Para acceder a la plataforma como participante tienes que usar tu cuenta
           de %{organization}
         log_in: Iniciar sesión con SinergiaCRM
+      verifications:
+        errors:
+          contact_not_found: No se ha encontrado tu contacto de SinergiaCRM. Inicia
+            sesión con tu cuenta de SinergiaCRM y vuelve a intentarlo, o contacta
+            con la organización.
+        unauthorized: Tu relación con SinergiaCRM no te permite realizar esta acción.

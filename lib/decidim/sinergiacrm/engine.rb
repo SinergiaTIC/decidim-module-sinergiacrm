@@ -2,6 +2,7 @@
 
 require "rails"
 require "decidim/core"
+require "decidim/verifications"
 require "deface"
 require "omniauth/strategies/sinergia_crm"
 
@@ -32,6 +33,31 @@ module Decidim
                      authorize_url: Decidim::Sinergiacrm.omniauth[:authorize_url],
                      token_url: Decidim::Sinergiacrm.omniauth[:token_url]
                    }
+        end
+      end
+
+      initializer "decidim_sinergiacrm.authorizations" do
+        Decidim::Verifications.register_workflow(:sinergiacrm_membership) do |workflow|
+          workflow.form = "Decidim::Sinergiacrm::Verifications::SinergiacrmMembership"
+          workflow.action_authorizer = "Decidim::Sinergiacrm::Verifications::ActionAuthorizer"
+        end
+
+        Decidim::Verifications.register_workflow(:sinergiacrm_projects) do |workflow|
+          workflow.form = "Decidim::Sinergiacrm::Verifications::SinergiacrmProjects"
+          workflow.action_authorizer = "Decidim::Sinergiacrm::Verifications::ActionAuthorizer"
+
+          workflow.options do |options|
+            options.attribute :projects, type: :string
+          end
+        end
+
+        Decidim::Verifications.register_workflow(:sinergiacrm_relationship_types) do |workflow|
+          workflow.form = "Decidim::Sinergiacrm::Verifications::SinergiacrmRelationshipTypes"
+          workflow.action_authorizer = "Decidim::Sinergiacrm::Verifications::ActionAuthorizer"
+
+          workflow.options do |options|
+            options.attribute :relationship_types, type: :string
+          end
         end
       end
     end
