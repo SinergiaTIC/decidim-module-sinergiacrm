@@ -1,7 +1,7 @@
 <% if current_organization.available_authorizations.intersect?(%w(sinergiacrm_projects sinergiacrm_relationship_types)) %>
   <%= append_javascript_pack_tag "decidim_sinergiacrm_admin_permissions" %>
   <%= content_tag :div, nil, id: "sinergiacrm-permissions-options", hidden: true, data: {
-        projects: Decidim::Sinergiacrm::Project.where(organization: current_organization).order(:name).pluck(:sinergiacrm_id, :name).map { |id, name| { id:, text: name.presence || id } },
-        relationship_types: Decidim::Sinergiacrm::RelationshipType.where(organization: current_organization).order(:name).pluck(:key, :name).map { |id, name| { id:, text: name.presence || id } }
+        projects: Decidim::Sinergiacrm::Project.where(organization: current_organization).order(:name).pluck(:sinergiacrm_id, :name).map { |value, name| { value:, text: name.presence || value } },
+        relationship_types: Decidim::Sinergiacrm::RelationshipType.where(organization: current_organization).order(:name).pluck(:key, :name).map { |value, name| { value:, text: name.presence || value } }
       } %>
 <% end %>

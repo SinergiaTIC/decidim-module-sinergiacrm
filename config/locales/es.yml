@@ -43,18 +43,18 @@ es:
           - Si no se configura ningún tipo de miembro, basta con cualquier relación
             activa.
       sinergiacrm_membership:
-        explanation: Verifica que tienes una relación activa en SinergiaCRM
+        explanation: Verifica que tienes una relación activa en SinergiaCRM.
         fields:
           contact_id: Contacto de SinergiaCRM
         name: Miembros de SinergiaCRM
       sinergiacrm_projects:
-        explanation: Verifica que participas en proyectos en SinergiaCRM
+        explanation: Verifica que participas en proyectos en SinergiaCRM.
         fields:
           contact_id: Contacto de SinergiaCRM
           projects: Proyectos
         name: Proyectos de SinergiaCRM
       sinergiacrm_relationship_types:
-        explanation: Verifica tus tipos de miembro en SinergiaCRM
+        explanation: Verifica tus tipos de miembro en SinergiaCRM.
         fields:
           contact_id: Contacto de SinergiaCRM
           relationship_types: Tipos de miembro

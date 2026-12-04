@@ -1,14 +1,11 @@
 import TomSelect from "tom-select/dist/cjs/tom-select.popular";
 
-// The core permissions form toggles the "disabled" attribute of the options when
-// a handler is checked, but TomSelect only reads it on initialization.
-const syncDisabled = (input) => {
-  const { tomselect } = input;
-
-  if (input.disabled && !tomselect.isDisabled) {
-    tomselect.disable();
-  } else if (!input.disabled && tomselect.isDisabled) {
-    tomselect.enable();
+// The core permissions form toggles the "disabled" attribute, which TomSelect only reads on initialization
+const syncDisabled = (input, select) => {
+  if (input.disabled && !select.isDisabled) {
+    select.disable();
+  } else if (!input.disabled && select.isDisabled) {
+    select.enable();
   }
 };
 
@@ -19,14 +16,10 @@ const initMultiselect = (input, available) => {
 
   const values = input.value.split(",").map((value) => value.trim()).filter(Boolean);
   // Saved ids that are no longer synchronized are kept with their raw value
-  const unknown = values.filter((value) => !available.some((option) => option.id === value)).map((value) => ({ id: value, text: value }));
+  const unknown = values.filter((value) => !available.some((option) => option.value === value)).map((value) => ({ value, text: value }));
 
-  new TomSelect(input, { // eslint-disable-line no-new
+  const select = new TomSelect(input, {
     plugins: ["remove_button", "dropdown_input"],
-    valueField: "id",
-    labelField: "text",
-    searchField: "text",
-    create: false,
     maxOptions: null,
     // TomSelect stores its own state in the option objects, so every select gets its own copies
     options: [...available.map((option) => ({ ...option })), ...unknown],
@@ -37,8 +30,8 @@ const initMultiselect = (input, available) => {
     }
   });
 
-  new MutationObserver(() => syncDisabled(input)).observe(input, { attributes: true, attributeFilter: ["disabled"] });
-  syncDisabled(input);
+  new MutationObserver(() => syncDisabled(input, select)).observe(input, { attributes: true, attributeFilter: ["disabled"] });
+  syncDisabled(input, select);
 };
 
 document.addEventListener("turbo:load", () => {

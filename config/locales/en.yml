@@ -44,18 +44,18 @@ en:
             of any of the membership types configured in the permissions.
           - If no membership type is configured, any active relationship is enough.
       sinergiacrm_membership:
-        explanation: Verify that you have an active relationship in SinergiaCRM
+        explanation: Verify that you have an active relationship in SinergiaCRM.
         fields:
           contact_id: SinergiaCRM contact
         name: SinergiaCRM Membership
       sinergiacrm_projects:
-        explanation: Verify that you take part in projects in SinergiaCRM
+        explanation: Verify that you take part in projects in SinergiaCRM.
         fields:
           contact_id: SinergiaCRM contact
           projects: Projects
         name: SinergiaCRM Projects
       sinergiacrm_relationship_types:
-        explanation: Verify your membership types in SinergiaCRM
+        explanation: Verify your membership types in SinergiaCRM.
         fields:
           contact_id: SinergiaCRM contact
           relationship_types: Membership types

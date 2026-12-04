@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "digest"
-
 module Decidim
   module Sinergiacrm
     module Verifications
@@ -15,7 +13,7 @@ module Decidim
 
         # Never nil: the core looks for conflicts by this value, also among the authorizations without it.
         def unique_id
-          Digest::SHA512.hexdigest("#{handler_name}-#{contact&.sinergiacrm_id}-#{Rails.application.secret_key_base}")
+          Digest::SHA256.hexdigest("#{handler_name}-#{contact&.sinergiacrm_id}-#{Rails.application.secret_key_base}")
         end
 
         private

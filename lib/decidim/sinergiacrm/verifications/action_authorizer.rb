@@ -15,8 +15,7 @@ module Decidim
 
         protected
 
-        # The options are lists of ids checked against the relationships, never values compared with the
-        # metadata: a forged option named like a metadata key must not reach the core comparison.
+        # A forged option named like a metadata key must not reach the comparison of the core
         def unmatched_fields
           {}
         end

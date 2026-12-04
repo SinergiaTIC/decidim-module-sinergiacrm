@@ -44,18 +44,18 @@ ca:
           - Si no es configura cap tipus de membre, n'hi ha prou amb qualsevol relació
             activa.
       sinergiacrm_membership:
-        explanation: Verifica que tens una relació activa a SinergiaCRM
+        explanation: Verifica que tens una relació activa a SinergiaCRM.
         fields:
           contact_id: Contacte de SinergiaCRM
         name: Membres de SinergiaCRM
       sinergiacrm_projects:
-        explanation: Verifica que participes en projectes a SinergiaCRM
+        explanation: Verifica que participes en projectes a SinergiaCRM.
         fields:
           contact_id: Contacte de SinergiaCRM
           projects: Projectes
         name: Projectes de SinergiaCRM
       sinergiacrm_relationship_types:
-        explanation: Verifica els teus tipus de membre a SinergiaCRM
+        explanation: Verifica els teus tipus de membre a SinergiaCRM.
         fields:
           contact_id: Contacte de SinergiaCRM
           relationship_types: Tipus de membre

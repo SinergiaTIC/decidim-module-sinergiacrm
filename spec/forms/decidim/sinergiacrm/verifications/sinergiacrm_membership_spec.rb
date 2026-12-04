@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 require "spec_helper"
+require "decidim/dev/test/authorization_shared_examples"
 
 module Decidim
   module Sinergiacrm
     module Verifications
       describe SinergiacrmMembership do
-        subject { described_class.from_params(user:) }
+        subject(:handler) { described_class.from_params(user:) }
 
         let(:organization) { create(:organization) }
         let(:user) { create(:user, :confirmed, organization:) }
@@ -16,6 +17,8 @@ module Decidim
         let(:contact_not_found) { I18n.t("decidim.sinergiacrm.verifications.errors.contact_not_found") }
 
         before { create(:identity, user:, provider:, uid:) }
+
+        it_behaves_like "an authorization handler"
 
         it { is_expected.to be_valid }
 
@@ -30,7 +33,7 @@ module Decidim
         end
 
         it "builds the unique id from the workflow and the contact id" do
-          expect(subject.unique_id).to eq(Digest::SHA512.hexdigest("sinergiacrm_membership-#{contact.sinergiacrm_id}-#{Rails.application.secret_key_base}"))
+          expect(subject.unique_id).to eq(Digest::SHA256.hexdigest("sinergiacrm_membership-#{contact.sinergiacrm_id}-#{Rails.application.secret_key_base}"))
         end
 
         it "uses the workflow name" do
