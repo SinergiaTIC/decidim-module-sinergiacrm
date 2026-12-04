@@ -1,0 +1,47 @@
+<div class="card" id="sinergiacrm-contact">
+  <%= render "decidim/sinergiacrm/admin/shared/header", title: t(".title", name: contact_name(contact)) %>
+  <% if contact_relationships.any? %>
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th><%= t(".relationship_type") %></th>
+            <th><%= t(".project") %></th>
+            <th><%= t(".status") %></th>
+            <th><%= t(".start_date") %></th>
+            <th><%= t(".end_date") %></th>
+            <th><%= t(".synced_at") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% contact_relationships.each do |relationship| %>
+            <tr data-contact-relationship-id="<%= relationship.id %>">
+              <td data-label="<%= t(".relationship_type") %>">
+                <%= relationship_type_name(relationship.relationship_type) %>
+              </td>
+              <td data-label="<%= t(".project") %>">
+                <%= relationship.project&.name %>
+              </td>
+              <td data-label="<%= t(".status") %>">
+                <%= render "decidim/sinergiacrm/admin/shared/status", active: relationship.active?, label: relationship.active? ? t(".active") : t(".inactive") %>
+              </td>
+              <td data-label="<%= t(".start_date") %>">
+                <%= l(relationship.start_date, format: :decidim_short) if relationship.start_date %>
+              </td>
+              <td data-label="<%= t(".end_date") %>">
+                <%= l(relationship.end_date, format: :decidim_short) if relationship.end_date %>
+              </td>
+              <td data-label="<%= t(".synced_at") %>">
+                <%= render "decidim/sinergiacrm/admin/shared/synced_at", synced_at: relationship.synced_at %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-section p-4">
+      <p><%= t(".empty") %></p>
+    </div>
+  <% end %>
+</div>

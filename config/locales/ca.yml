@@ -1,9 +1,85 @@
 ---
 ca:
+  activerecord:
+    models:
+      decidim/sinergiacrm/contact:
+        one: Contacte
+        other: Contactes
   decidim:
+    admin:
+      filters:
+        search_placeholder:
+          name_or_sinergiacrm_id_cont: Cercar %{collection} per nom o ID de SinergiaCRM
+        sinergiacrm_contacts:
+          with_any_relationship_type:
+            label: Tipus de membre
+          with_any_status:
+            label: Estat
+            values:
+              active: Actiu
+              inactive: Inactiu
+      menu:
+        sinergiacrm: SinergiaCRM
     sinergiacrm:
+      admin:
+        contacts:
+          index:
+            empty: No hi ha contactes. Sincronitza amb SinergiaCRM per importar-los.
+            empty_filters: No hi ha contactes que coincideixin amb els criteris de
+              cerca.
+            name: Nom
+            sinergiacrm_id: ID de SinergiaCRM
+            status: Estat
+            synced_at: Última sincronització
+            synchronize: Sincronitzar
+            title: Contactes
+            view_relationships: Veure les relacions
+          show:
+            active: Activa
+            empty: Aquest contacte no té cap relació.
+            end_date: Data de finalització
+            inactive: Inactiva
+            project: Projecte
+            relationship_type: Tipus de membre
+            start_date: Data d'inici
+            status: Estat
+            synced_at: Última sincronització
+            title: 'Contacte: %{name}'
+        menu:
+          contacts: Contactes
+          projects: Projectes
+          relationship_types: Tipus de membre
+        projects:
+          index:
+            empty: No hi ha projectes. Sincronitza amb SinergiaCRM per importar-los.
+            name: Nom
+            sinergiacrm_id: ID de SinergiaCRM
+            synced_at: Última sincronització
+            title: Projectes
+        relationship_types:
+          index:
+            empty: No hi ha tipus de membre. Sincronitza amb SinergiaCRM per importar-los.
+            key: Clau
+            name: Nom
+            synced_at: Última sincronització
+            title: Tipus de membre
+        shared:
+          header:
+            api_disabled: L'API de SinergiaCRM no està configurada, per tant les dades
+              no es poden sincronitzar. Demana a l'administració del sistema que configuri
+              les credencials de l'API.
+            synchronize: Sincronitzar-ho tot amb SinergiaCRM
+        status:
+          active: Actiu
+          inactive: Inactiu
+        synchronizations:
+          create:
+            contact_success: La sincronització del contacte amb SinergiaCRM s'ha iniciat.
+              Les seves dades s'actualitzaran d'aquí a uns minuts.
+            success: La sincronització amb SinergiaCRM s'ha iniciat. Les dades s'actualitzaran
+              d'aquí a uns minuts.
       login:
-        admin_access: Accés administració
+        admin_access: Accés d'administració
         intro: Per accedir a la plataforma com a participant has d'usar el teu compte
           de %{organization}
         log_in: Iniciar sessió amb SinergiaCRM

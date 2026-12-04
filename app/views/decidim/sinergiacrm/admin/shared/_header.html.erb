@@ -1,0 +1,12 @@
+<% add_decidim_page_title(title) %>
+<% unless Decidim::Sinergiacrm.api[:enabled] %>
+  <%= cell("decidim/announcement", t(".api_disabled"), callout_class: "warning") %>
+<% end %>
+<div class="item_show__header">
+  <h1 class="item_show__header-title">
+    <%= title %>
+    <% if allowed_to?(:sync, :sinergiacrm) %>
+      <%= link_to t(".synchronize"), synchronization_path, method: :post, data: { disable: true }, class: "button button__sm button__secondary" %>
+    <% end %>
+  </h1>
+</div>

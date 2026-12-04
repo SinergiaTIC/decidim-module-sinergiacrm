@@ -9,6 +9,8 @@ This module provides certain integrations in order to use [SinergiaCRM](https://
 
 - Participants can log in with their SinergiaCRM Portal account (OAuth2 authorization code flow).
 - Optionally, the standard login can be replaced with a big SinergiaCRM button, keeping the email and password form available for administrators.
+- Contacts, membership types and projects are synchronized from SinergiaCRM and listed in their own section in the admin panel. Contacts can be searched, filtered and sorted.
+- The synchronization can be started from the admin panel or scheduled with a rake task.
 
 ## Requirements
 
@@ -22,6 +24,10 @@ The OAuth2 integration requires a portal client in SinergiaCRM:
 
 Contacts and organizations must have the portal access enabled in SinergiaCRM to be able to log in.
 
+The synchronization uses the SinergiaCRM API V8 and requires a second OAuth2 client with the `client_credentials` grant type. Create it in **OAuth2 Clients** as well, and use its UUID as `SINERGIA_CRM_API_CLIENT_ID` and its secret as `SINERGIA_CRM_API_CLIENT_SECRET`.
+
+The user assigned to this client needs read access to the `stic_Contacts_Relationships` and `Project` modules.
+
 ## Installation
 
 Add this line to your application's Gemfile:
@@ -34,6 +40,8 @@ And then execute:
 
 ```bash
 bundle
+bin/rails decidim:upgrade
+bin/rails db:migrate
 ```
 
 Depending on your Decidim version, you can choose the corresponding version to ensure compatibility:
@@ -50,15 +58,20 @@ Currently, the following ENV variables are supported:
 
 | ENV variable | Description | Default value |
 | ------------ | ----------- |-------|
-| SINERGIA_CRM_SITE | Base URL of the SinergiaCRM instance, as seen from the browser. Required to enable the login. | |
+| SINERGIA_CRM_SITE | Base URL of the SinergiaCRM instance. Required for the login and for the synchronization. | |
 | SINERGIA_CRM_CLIENT_ID | UUID of the OAuth2 portal client. Required to enable the login. | |
 | SINERGIA_CRM_CLIENT_SECRET | Secret of the OAuth2 portal client. Leave it empty for public (non confidential) clients. | |
 | SINERGIA_CRM_AUTHORIZE_URL | **Optional**, path of the authorization endpoint. | `/index.php?entryPoint=sticPortalLogin` |
 | SINERGIA_CRM_TOKEN_URL | **Optional**, path of the token endpoint. | `/index.php?entryPoint=sticPortalOAuthToken` |
 | SINERGIA_CRM_ICON | **Optional**, defaults to the SinergiaCRM logo. If you want to override it, place the image under your `app/packs/images/my-icon.png` and reference it here as `media/images/my-icon.png`. | `media/images/sinergiacrm-icon.png` |
 | SINERGIA_CRM_OVERRIDE_LOGIN | If true, replaces the standard login with a big SinergiaCRM button. | `false` |
+| SINERGIA_CRM_API_CLIENT_ID | UUID of the OAuth2 client of the API. Required to enable the synchronization. | |
+| SINERGIA_CRM_API_CLIENT_SECRET | Secret of the OAuth2 client of the API. Required to enable the synchronization. | |
+| SINERGIA_CRM_API_PAGE_SIZE | **Optional**, number of records requested to the API per page. | `100` |
 
 The login button is only available when both `SINERGIA_CRM_SITE` and `SINERGIA_CRM_CLIENT_ID` are present.
+
+The synchronization is only available when `SINERGIA_CRM_SITE`, `SINERGIA_CRM_API_CLIENT_ID` and `SINERGIA_CRM_API_CLIENT_SECRET` are present. Otherwise the admin panel shows a warning instead of the synchronization button.
 
 ### First login
 
@@ -75,6 +88,32 @@ Decidim caches the login buttons, so clear the cache after changing this setting
 ```bash
 bin/rails runner "Rails.cache.clear"
 ```
+
+## Synchronization
+
+The module copies this data from SinergiaCRM, separately for each organization:
+
+- Projects.
+- Contact relationships with their type, status and dates, together with their contacts.
+- Relationship types, shown as membership types in the admin panel.
+
+Contact relationships with the `decidim_excluded` field checked in SinergiaCRM are not copied.
+
+Every synchronization is a full one, so the records deleted in SinergiaCRM are also deleted in Decidim. It runs in background jobs.
+
+To start it, use the "Synchronize all with SinergiaCRM" button in the SinergiaCRM section of the admin panel, or run this task:
+
+```bash
+bin/rails decidim_sinergiacrm:sync
+```
+
+The task synchronizes all the organizations, so it can be scheduled, for example every night with cron:
+
+```cron
+0 3 * * * cd /path/to/your/app && RAILS_ENV=production bin/rails decidim_sinergiacrm:sync
+```
+
+A single contact can be synchronized with the "Synchronize" action in the contacts list.
 
 ## Contributing
 

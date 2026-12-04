@@ -11,19 +11,10 @@ module OmniAuth
       option :client_options, { auth_scheme: :request_body }
       option :authorize_options, [:scope]
 
-      # OmniAuth normally appends the current request's query string to the
-      # callback URL. SinergiaCRM requires the registered redirect URI exactly,
-      # without query parameters, for both authorization and token exchange.
-      def callback_url
-        super.split("?", 2).first
-      end
-
       # Contact and account UUIDs can overlap, so include the portal type.
       uid { "#{raw_info["portal_type"]}:#{raw_info["portal_id"]}" }
 
-      # SinergiaCRM only returns the email. Decidim needs a name string on every
-      # login, so it is sent empty and the participant fills it in the registration
-      # form. The nickname is prefilled, as Decidim cannot register an empty one.
+      # Only the email is returned: the name is left for the registration form and the nickname is prefilled
       info do
         email = raw_info.dig("user", "email")
 
@@ -36,6 +27,11 @@ module OmniAuth
 
       extra do
         { raw_info: }
+      end
+
+      # SinergiaCRM requires the registered redirect URI exactly, without the query string OmniAuth appends
+      def callback_url
+        super.split("?", 2).first
       end
 
       # The token response already carries the portal identity, there is no user info endpoint.
