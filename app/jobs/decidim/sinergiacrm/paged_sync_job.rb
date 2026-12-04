@@ -23,11 +23,7 @@ module Decidim
           result[:records].each { |record| sync_record(organization, record, synced_at) }
         end
 
-        if page == 1 && result[:records].empty?
-          # No records usually means the API user lacks permissions, so nothing is deleted
-          Rails.logger.warn("SinergiaCRM #{api_module} returned no records for organization #{organization.id}, nothing deleted")
-          after_run(organization)
-        elsif page < result[:total_pages]
+        if page < result[:total_pages]
           # The next page gets the same first argument as this one
           self.class.perform_later(arguments.first, page: page + 1, synced_at:)
         else

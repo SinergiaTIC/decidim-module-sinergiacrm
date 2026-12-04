@@ -216,19 +216,25 @@ module Decidim::Sinergiacrm
     context "when the first page is empty" do
       subject(:perform) { described_class.perform_now(organization) }
 
-      let!(:existing) { create(:sinergiacrm_contact_relationship, organization:, synced_at: 1.day.ago) }
+      let(:contact) { create(:sinergiacrm_contact, organization:, synced_at: 1.day.ago) }
+      let!(:existing) { create(:sinergiacrm_contact_relationship, organization:, contact:, synced_at: 1.day.ago) }
 
-      before do
-        stub_first_page(JSON.parse(sinergiacrm_api_fixture("empty_page")))
-        allow(Rails.logger).to receive(:warn)
-      end
+      before { stub_first_page(JSON.parse(sinergiacrm_api_fixture("empty_page"))) }
 
-      it "deletes nothing and logs a warning" do
+      it "deletes the stored relationships and contacts" do
         perform
 
-        expect(ContactRelationship.exists?(existing.id)).to be(true)
-        expect(Contact.exists?(existing.contact_id)).to be(true)
-        expect(Rails.logger).to have_received(:warn).with(/stic_Contacts_Relationships returned no records/)
+        expect(ContactRelationship.exists?(existing.id)).to be(false)
+        expect(Contact.exists?(contact.id)).to be(false)
+      end
+
+      it "does not touch another organization" do
+        other = create(:sinergiacrm_contact_relationship, organization: other_organization, synced_at: 1.day.ago)
+
+        perform
+
+        expect(ContactRelationship.exists?(other.id)).to be(true)
+        expect(Contact.exists?(other.contact_id)).to be(true)
       end
 
       it "still enqueues the relationship types job" do

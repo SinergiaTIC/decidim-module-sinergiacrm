@@ -124,13 +124,20 @@ module Decidim::Sinergiacrm
           .to_return(status: 200, body: sinergiacrm_api_fixture("empty_page"), headers: sinergiacrm_api_headers)
       end
 
-      it "deletes nothing and logs a warning" do
+      it "deletes the stored projects" do
         project = create(:sinergiacrm_project, organization:, synced_at: 1.day.ago)
-        allow(Rails.logger).to receive(:warn)
 
         expect { described_class.perform_now(organization) }.not_to have_enqueued_job(described_class)
+        expect(Project.exists?(project.id)).to be(false)
+      end
+
+      it "keeps a project while a relationship references it" do
+        project = create(:sinergiacrm_project, organization:, synced_at: 1.day.ago)
+        create(:sinergiacrm_contact_relationship, organization:, project:)
+
+        described_class.perform_now(organization)
+
         expect(Project.exists?(project.id)).to be(true)
-        expect(Rails.logger).to have_received(:warn).with(/Project returned no records/)
       end
     end
 

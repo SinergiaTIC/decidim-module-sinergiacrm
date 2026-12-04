@@ -104,17 +104,22 @@ module Decidim::Sinergiacrm
     context "when the first page is empty" do
       let!(:existing) { create(:sinergiacrm_contact_relationship, organization:, contact:, synced_at: 1.day.ago) }
 
-      before do
-        stub_contact_page(1, JSON.parse(sinergiacrm_api_fixture("empty_page")))
-        allow(Rails.logger).to receive(:warn)
-      end
+      before { stub_contact_page(1, JSON.parse(sinergiacrm_api_fixture("empty_page"))) }
 
-      it "deletes nothing and logs a warning" do
+      it "deletes the relationships of the contact and the contact" do
         perform
 
-        expect(ContactRelationship.exists?(existing.id)).to be(true)
-        expect(Contact.exists?(contact.id)).to be(true)
-        expect(Rails.logger).to have_received(:warn).with(%r{Contacts/#{person_one_id}/relationships/stic_contacts_relationships_contacts returned no records})
+        expect(ContactRelationship.exists?(existing.id)).to be(false)
+        expect(Contact.exists?(contact.id)).to be(false)
+      end
+
+      it "does not touch the other contacts" do
+        other = create(:sinergiacrm_contact_relationship, organization:, synced_at: 1.day.ago)
+
+        perform
+
+        expect(ContactRelationship.exists?(other.id)).to be(true)
+        expect(Contact.exists?(other.contact_id)).to be(true)
       end
     end
 
