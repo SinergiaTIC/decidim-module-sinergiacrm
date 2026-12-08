@@ -14,14 +14,13 @@ module Decidim
 
           data = body["data"]
           meta = body["meta"]
-          raise Error, "SinergiaCRM API returned an unexpected response" unless (data.nil? || data.is_a?(Array)) && (meta.nil? || meta.is_a?(Hash))
+          raise Error, "SinergiaCRM API returned an unexpected response" unless data.is_a?(Array) && meta.is_a?(Hash)
 
-          records = Array(data)
-          total_pages = meta&.dig("total-pages")
+          total_pages = meta["total-pages"]
           # Without the page count a page with records cannot be told apart from the last one
-          raise Error, "SinergiaCRM API returned records without the total pages" if records.any? && total_pages.blank?
+          raise Error, "SinergiaCRM API returned records without the total pages" if data.any? && total_pages.blank?
 
-          { records:, total_pages: total_pages.to_i }
+          { records: data, total_pages: total_pages.to_i }
         end
 
         # Returns the field definitions of a module, keyed by field name.
@@ -51,7 +50,6 @@ module Decidim
           token = body["access_token"]
           raise Error, "SinergiaCRM API token response has no access_token" if token.blank?
 
-          # Keep a margin so a token is never used right at its expiry
           ttl = body["expires_in"].to_i - 60
           Rails.cache.write(token_cache_key, token, expires_in: ttl) if ttl.positive?
           token

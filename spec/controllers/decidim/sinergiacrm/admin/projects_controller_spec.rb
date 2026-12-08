@@ -43,6 +43,15 @@ module Decidim::Sinergiacrm
             expect(response.body.scan(/Project \d\d/)).to eq(order.map { |number| "Project #{number}" })
           end
         end
+
+        it "sorts by ID after the column asked, so the projects with the same value keep their order between pages" do
+          create(:sinergiacrm_project, organization:)
+          queries = []
+
+          ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") { get :index, params: { q: { s: "synced_at desc" } } }
+
+          expect(queries).to include(a_string_matching(/ORDER BY "decidim_sinergiacrm_projects"."synced_at" DESC, "decidim_sinergiacrm_projects"."id" ASC LIMIT/))
+        end
       end
     end
   end

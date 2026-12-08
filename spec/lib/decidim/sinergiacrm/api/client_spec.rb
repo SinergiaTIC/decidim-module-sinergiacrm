@@ -100,7 +100,7 @@ module Decidim::Sinergiacrm::Api
 
       context "when records come without the total pages" do
         before do
-          body = JSON.parse(sinergiacrm_api_fixture("stic_contacts_relationships_page_1")).except("meta")
+          body = JSON.parse(sinergiacrm_api_fixture("stic_contacts_relationships_page_1")).merge("meta" => {})
           any_relationships_page.to_return(status: 200, body: body.to_json)
         end
 
@@ -109,7 +109,7 @@ module Decidim::Sinergiacrm::Api
         end
       end
 
-      [{ data: { id: "1" } }, { data: [], meta: [] }].each do |body|
+      [{}, { data: [] }, { meta: {} }, { data: nil, meta: {} }, { data: { id: "1" }, meta: {} }, { data: [], meta: [] }].each do |body|
         context "when the response is #{body.to_json}" do
           before { any_relationships_page.to_return(status: 200, body: body.to_json) }
 

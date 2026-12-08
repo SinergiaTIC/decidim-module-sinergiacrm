@@ -227,8 +227,8 @@ module Decidim::Sinergiacrm
           expect(Project.exists?(vanished.id)).to be(true)
         end
 
-        it "drops the run after the third failure" do
-          3.times { perform_enqueued_jobs }
+        it "drops the run after the sixth failure" do
+          6.times { perform_enqueued_jobs }
 
           expect(enqueued_jobs).to be_empty
           expect(Rails.logger).to have_received(:error).with(/SyncProjectsJob gave up/)

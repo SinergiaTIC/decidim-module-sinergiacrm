@@ -29,7 +29,6 @@ module Decidim
         [:with_any_status, :with_any_relationship_type]
       end
 
-      # A contact is active when it has at least one active relationship.
       # Preload the relationships when listing contacts to avoid one query per contact.
       def active?
         contact_relationships.any?(&:active?)

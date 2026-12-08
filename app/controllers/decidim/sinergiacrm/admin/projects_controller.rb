@@ -20,7 +20,11 @@ module Decidim
         end
 
         def base_query
-          Project.where(organization: current_organization).order(:name, :id)
+          Project.where(organization: current_organization).order(:name)
+        end
+
+        def filtered_collection
+          paginate(query.result.order(:id))
         end
 
         def filters

@@ -26,7 +26,7 @@ Contacts and organizations must have the portal access enabled in SinergiaCRM to
 
 The synchronization uses the SinergiaCRM API V8 and requires a second OAuth2 client with the `client_credentials` grant type. Create it in **OAuth2 Clients** as well, and use its UUID as `SINERGIA_CRM_API_CLIENT_ID` and its secret as `SINERGIA_CRM_API_CLIENT_SECRET`.
 
-The user assigned to this client needs read access to the `stic_Contacts_Relationships` and `Project` modules.
+The user assigned to this client needs read access to the `Contacts`, `stic_Contacts_Relationships` and `Project` modules.
 
 ## Installation
 

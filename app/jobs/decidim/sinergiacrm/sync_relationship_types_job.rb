@@ -20,7 +20,6 @@ module Decidim
           type.update!(name: labels.to_h[key].presence || type.name || key, synced_at: Time.current)
         end
 
-        # Types are only deleted when SinergiaCRM answered with its list
         RelationshipType.where(organization:).where.not(key: keys).delete_all if labels
       end
 

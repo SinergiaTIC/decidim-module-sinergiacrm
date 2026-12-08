@@ -43,6 +43,15 @@ module Decidim::Sinergiacrm
             expect(response.body.scan(/Type \d\d/)).to eq(order.map { |number| "Type #{number}" })
           end
         end
+
+        it "sorts by ID after the column asked, so the membership types with the same value keep their order between pages" do
+          create(:sinergiacrm_relationship_type, organization:)
+          queries = []
+
+          ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") { get :index, params: { q: { s: "synced_at desc" } } }
+
+          expect(queries).to include(a_string_matching(/ORDER BY "decidim_sinergiacrm_relationship_types"."synced_at" DESC, "decidim_sinergiacrm_relationship_types"."id" ASC LIMIT/))
+        end
       end
     end
   end

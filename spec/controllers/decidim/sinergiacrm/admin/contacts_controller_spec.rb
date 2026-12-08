@@ -91,6 +91,15 @@ module Decidim::Sinergiacrm
           end
         end
 
+        it "sorts by ID after the column asked, so the contacts with the same value keep their order between pages" do
+          create(:sinergiacrm_contact, organization:)
+          queries = []
+
+          ActiveSupport::Notifications.subscribed(->(*args) { queries << args.last[:sql] }, "sql.active_record") { get :index, params: { q: { s: "synced_at desc" } } }
+
+          expect(queries).to include(a_string_matching(/ORDER BY "decidim_sinergiacrm_contacts"."synced_at" DESC, "decidim_sinergiacrm_contacts"."id" ASC LIMIT/))
+        end
+
         context "when filtering" do
           let(:active_member) { create(:sinergiacrm_contact, organization:, name: "Contact 01") }
           let(:inactive_member) { create(:sinergiacrm_contact, organization:, name: "Contact 02") }

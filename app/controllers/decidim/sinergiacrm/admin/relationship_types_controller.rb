@@ -23,6 +23,10 @@ module Decidim
           RelationshipType.where(organization: current_organization).order(:key)
         end
 
+        def filtered_collection
+          paginate(query.result.order(:id))
+        end
+
         def filters
           []
         end

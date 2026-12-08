@@ -135,7 +135,7 @@ module Decidim::Sinergiacrm
       it "retries, then gives up and deletes nothing" do
         perform
 
-        expect(a_request(:get, contact_url).with(query: hash_including({}))).to have_been_made.times(3)
+        expect(a_request(:get, contact_url).with(query: hash_including({}))).to have_been_made.times(6)
         expect(Rails.logger).to have_received(:error).with(/SyncContactJob gave up/)
         expect(ContactRelationship.exists?(existing.id)).to be(true)
         expect(Contact.exists?(contact.id)).to be(true)

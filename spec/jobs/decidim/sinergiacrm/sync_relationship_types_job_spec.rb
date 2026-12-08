@@ -23,6 +23,12 @@ module Decidim::Sinergiacrm
       end
     end
 
+    it "retries when another job saves the same type at the same moment" do
+      allow(RelationshipType).to receive(:find_or_initialize_by).and_raise(ActiveRecord::RecordNotUnique)
+
+      expect { perform }.to have_enqueued_job(described_class).with(organization)
+    end
+
     context "when the field lists its options" do
       it "creates the listed types with their labels, skipping the blank key" do
         perform

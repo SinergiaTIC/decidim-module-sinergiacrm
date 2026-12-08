@@ -159,6 +159,13 @@ module Decidim::Sinergiacrm
         end
       end
 
+      it "retries the page when another job saves the same contact at the same moment" do
+        allow(Contact).to receive(:lock).and_raise(ActiveRecord::RecordNotUnique)
+
+        expect { perform }.to have_enqueued_job(described_class).with(organization)
+        expect(contacts).to be_empty
+      end
+
       it "keeps the newer stamp of a relationship and its contact" do
         contact = create(:sinergiacrm_contact, organization:, sinergiacrm_id: person_one_id, synced_at: 1.minute.from_now)
         relationship = create(:sinergiacrm_contact_relationship, organization:, contact:, sinergiacrm_id: member_id, synced_at: 1.minute.from_now)

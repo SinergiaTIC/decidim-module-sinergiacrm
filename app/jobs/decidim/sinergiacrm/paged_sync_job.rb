@@ -10,7 +10,7 @@ module Decidim
       # Two jobs can save the same record at the same moment, then the page is retried
       retry_on ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid, ActiveRecord::InvalidForeignKey
 
-      retry_on Api::Error, wait: :polynomially_longer, attempts: 3 do |job, error|
+      retry_on Api::Error, wait: :polynomially_longer, attempts: 6 do |job, error|
         Rails.logger.error("SinergiaCRM #{job.class.name.demodulize} gave up: #{error.message}")
       end
 
@@ -36,7 +36,6 @@ module Decidim
 
       def after_run(_organization); end
 
-      # A record already stamped by a newer run keeps that stamp
       def newer_synced_at(record, synced_at)
         [record.synced_at, synced_at].compact.max
       end

@@ -15,7 +15,11 @@ module Decidim
             private
 
             def base_query
-              organization_contacts.preload(:contact_relationships).order(:name, :id)
+              organization_contacts.preload(:contact_relationships).order(:name)
+            end
+
+            def filtered_collection
+              paginate(query.result.order(:id))
             end
 
             def search_field_predicate
