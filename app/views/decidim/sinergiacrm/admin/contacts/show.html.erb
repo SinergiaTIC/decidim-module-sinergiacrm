@@ -1,5 +1,5 @@
 <div class="card" id="sinergiacrm-contact">
-  <%= render "decidim/sinergiacrm/admin/shared/header", title: t(".title", name: contact_name(contact)) %>
+  <%= render "decidim/sinergiacrm/admin/shared/header", title: t(".title", name: contact_name(contact)), synchronize_label: t(".synchronize"), synchronize_path: contact_synchronization_path(contact) %>
   <% if contact_relationships.any? %>
     <div class="table-stacked">
       <table class="table-list">

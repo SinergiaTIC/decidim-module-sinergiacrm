@@ -31,6 +31,15 @@ module Decidim::Sinergiacrm
           expect(response.body).to include("Jane Roe")
         end
 
+        it "offers to synchronize the contact, not all the data" do
+          contact = create(:sinergiacrm_contact, organization:)
+
+          get :show, params: { id: contact.id }
+
+          expect(response.body).to include("/contacts/#{contact.id}/synchronization")
+          expect(response.body).not_to include("Synchronize all with SinergiaCRM")
+        end
+
         it "shows the SinergiaCRM ID of a contact without name and tells when it has no relationships" do
           contact = create(:sinergiacrm_contact, organization:, sinergiacrm_id: "contact-9", name: nil)
 
@@ -120,6 +129,12 @@ module Decidim::Sinergiacrm
             get :index, params: { q: { with_any_status: "inactive" } }
 
             expect(response.body.scan(/Contact \d\d/).uniq).to eq(["Contact 02", "Contact 04"])
+          end
+
+          it "filters by membership type, counting only the active relationships" do
+            get :index, params: { q: { with_any_relationship_type: "member" } }
+
+            expect(response.body.scan(/Contact \d\d/).uniq).to eq(["Contact 01"])
           end
 
           it "combines the status and the membership type" do

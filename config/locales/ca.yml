@@ -44,6 +44,7 @@ ca:
             start_date: Data d'inici
             status: Estat
             synced_at: Última sincronització
+            synchronize: Sincronitzar amb SinergiaCRM
             title: 'Contacte: %{name}'
         menu:
           contacts: Contactes

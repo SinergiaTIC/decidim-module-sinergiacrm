@@ -15,7 +15,7 @@ module Decidim
       scope :active, -> { where(id: ContactRelationship.active.select(:contact_id)) }
       scope :inactive, -> { where.not(ContactRelationship.active.where(ContactRelationship.arel_table[:contact_id].eq(arel_table[:id])).arel.exists) }
       scope_search_multi :with_any_status, [:active, :inactive]
-      scope :with_any_relationship_type, ->(*keys) { where(id: ContactRelationship.where(relationship_type: keys.flatten).select(:contact_id)) }
+      scope :with_any_relationship_type, ->(*keys) { where(id: ContactRelationship.active.where(relationship_type: keys.flatten).select(:contact_id)) }
 
       def self.ransackable_attributes(_auth_object = nil)
         %w(name sinergiacrm_id synced_at)

@@ -44,6 +44,7 @@ en:
             start_date: Start date
             status: Status
             synced_at: Last synchronization
+            synchronize: Synchronize with SinergiaCRM
             title: 'Contact: %{name}'
         menu:
           contacts: Contacts

@@ -97,6 +97,12 @@ module Decidim
           expect(described_class.with_any_relationship_type("member")).to contain_exactly(member)
         end
 
+        it "ignores the inactive relationships of the type" do
+          create(:sinergiacrm_contact_relationship, :inactive, contact: volunteer, organization:, relationship_type: "member")
+
+          expect(described_class.with_any_relationship_type("member")).to contain_exactly(member)
+        end
+
         it "accepts several keys through ransack" do
           expect(described_class.ransack(with_any_relationship_type: %w(member volunteer)).result).to contain_exactly(member, volunteer)
         end
