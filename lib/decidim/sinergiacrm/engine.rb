@@ -39,11 +39,13 @@ module Decidim
       initializer "decidim_sinergiacrm.authorizations" do
         Decidim::Verifications.register_workflow(:sinergiacrm_membership) do |workflow|
           workflow.form = "Decidim::Sinergiacrm::Verifications::SinergiacrmMembership"
+          workflow.icon = "user-star-line"
           workflow.action_authorizer = "Decidim::Sinergiacrm::Verifications::ActionAuthorizer"
         end
 
         Decidim::Verifications.register_workflow(:sinergiacrm_projects) do |workflow|
           workflow.form = "Decidim::Sinergiacrm::Verifications::SinergiacrmProjects"
+          workflow.icon = "folder-line"
           workflow.action_authorizer = "Decidim::Sinergiacrm::Verifications::ActionAuthorizer"
 
           workflow.options do |options|
@@ -53,6 +55,7 @@ module Decidim
 
         Decidim::Verifications.register_workflow(:sinergiacrm_relationship_types) do |workflow|
           workflow.form = "Decidim::Sinergiacrm::Verifications::SinergiacrmRelationshipTypes"
+          workflow.icon = "price-tag-3-line"
           workflow.action_authorizer = "Decidim::Sinergiacrm::Verifications::ActionAuthorizer"
 
           workflow.options do |options|
