@@ -52,12 +52,16 @@ es:
         fields:
           contact_id: Contacto de SinergiaCRM
           projects: Proyectos
+          projects_help: Si no se selecciona ninguno, basta con cualquier relación
+            activa.
         name: Proyectos de SinergiaCRM
       sinergiacrm_relationship_types:
         explanation: Verifica tus tipos de miembro en SinergiaCRM.
         fields:
           contact_id: Contacto de SinergiaCRM
           relationship_types: Tipos de miembro
+          relationship_types_help: Si no se selecciona ninguno, basta con cualquier
+            relación activa.
         name: Tipos de miembro de SinergiaCRM
     sinergiacrm:
       admin:

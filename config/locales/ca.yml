@@ -53,12 +53,16 @@ ca:
         fields:
           contact_id: Contacte de SinergiaCRM
           projects: Projectes
+          projects_help: Si no se'n selecciona cap, n'hi ha prou amb qualsevol relació
+            activa.
         name: Projectes de SinergiaCRM
       sinergiacrm_relationship_types:
         explanation: Verifica els teus tipus de membre a SinergiaCRM.
         fields:
           contact_id: Contacte de SinergiaCRM
           relationship_types: Tipus de membre
+          relationship_types_help: Si no se'n selecciona cap, n'hi ha prou amb qualsevol
+            relació activa.
         name: Tipus de membre de SinergiaCRM
     sinergiacrm:
       admin:

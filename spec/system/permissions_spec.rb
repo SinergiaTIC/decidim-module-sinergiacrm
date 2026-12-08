@@ -68,6 +68,16 @@ describe "Permissions" do
     end
   end
 
+  it "tells that an empty list allows any active relationship" do
+    visit permissions_path
+
+    within ".create-permission" do
+      check "SinergiaCRM Projects (Direct)"
+
+      expect(page).to have_content("If none is selected, any active relationship is enough.")
+    end
+  end
+
   it "does not offer the projects and membership types of other organizations" do
     visit permissions_path
 

@@ -53,12 +53,15 @@ en:
         fields:
           contact_id: SinergiaCRM contact
           projects: Projects
+          projects_help: If none is selected, any active relationship is enough.
         name: SinergiaCRM Projects
       sinergiacrm_relationship_types:
         explanation: Verify your membership types in SinergiaCRM.
         fields:
           contact_id: SinergiaCRM contact
           relationship_types: Membership types
+          relationship_types_help: If none is selected, any active relationship is
+            enough.
         name: SinergiaCRM Membership Types
     sinergiacrm:
       admin:
