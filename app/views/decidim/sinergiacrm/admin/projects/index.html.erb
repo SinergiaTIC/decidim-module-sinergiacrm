@@ -1,0 +1,36 @@
+<div class="card" id="sinergiacrm-projects">
+  <%= render "decidim/sinergiacrm/admin/shared/header", title: t(".title") %>
+  <% if projects.any? %>
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th><%= sort_link(query, :sinergiacrm_id, t(".sinergiacrm_id"), default_order: :desc) %></th>
+            <th><%= sort_link(query, :name, t(".name"), default_order: :desc) %></th>
+            <th><%= sort_link(query, :synced_at, t(".synced_at"), default_order: :desc) %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% projects.each do |project| %>
+            <tr data-project-id="<%= project.id %>">
+              <td data-label="<%= t(".sinergiacrm_id") %>">
+                <%= project.sinergiacrm_id %>
+              </td>
+              <td data-label="<%= t(".name") %>">
+                <%= project.name %>
+              </td>
+              <td data-label="<%= t(".synced_at") %>">
+                <%= render "decidim/sinergiacrm/admin/shared/synced_at", synced_at: project.synced_at %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <%= decidim_paginate projects %>
+  <% else %>
+    <div class="card-section p-4">
+      <p><%= t(".empty") %></p>
+    </div>
+  <% end %>
+</div>
