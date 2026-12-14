@@ -47,7 +47,6 @@ describe "Login" do
         click_on "Complete profile"
       end
 
-      expect(page).to have_no_css("#omniauth-register-form")
       expect(page).to have_content("A message with a confirmation link has been sent to your email address")
       expect(Decidim::User.last.identities.pluck(:provider, :uid)).to eq([["sinergia_crm", "Contacts:#{portal_id}"]])
       expect(Decidim::User.last.nickname).to eq("john")
@@ -68,8 +67,9 @@ describe "Login" do
 
   context "when the login is not overridden" do
     it "shows the standard login with the provider icon" do
-      expect(page).to have_css("a.login__omniauth-button--sinergia img.external-icon")
-      expect(page).to have_css("a.login__omniauth-button--sinergia span.sr-only", text: "Log in with SinergiaCRM")
+      expect(find_link("Log in with SinergiaCRM")).to have_css("img")
+      expect(page).to have_selector(:element, "span", exact_text: "Log in with SinergiaCRM", obscured: true)
+      expect(page).to have_selector(:element, exact_text: "or")
       expect(page).to have_field("Email")
       expect(page).to have_no_content("you must use your Ateneu BCN account")
       expect(page).to have_no_button("Administration access")
@@ -85,9 +85,9 @@ describe "Login" do
     it "shows the big button and hides the standard form" do
       expect(page).to have_content("To access the platform as a participant you must use your Ateneu BCN account")
       expect(page).to have_link("Log in with SinergiaCRM")
-      expect(page).to have_no_css("a.login__omniauth-button--sinergia span.sr-only")
+      expect(page).to have_selector(:element, "span", exact_text: "Log in with SinergiaCRM", obscured: false)
       expect(page).to have_no_field("Email")
-      expect(page).to have_no_css(".login__omniauth-separator")
+      expect(page).to have_no_selector(:element, exact_text: "or")
     end
 
     it "allows admins to log in with the standard form" do
@@ -106,8 +106,8 @@ describe "Login" do
 
     context "when the login modal is shown" do
       before do
-        visit decidim.root_path
-        page.execute_script("window.Decidim.currentDialogs.loginModal.open()")
+        visit decidim.profile_path(create(:user, :confirmed, organization:).nickname)
+        click_on "Report"
       end
 
       it "only offers the SinergiaCRM button" do

@@ -1,9 +1,85 @@
 ---
 es:
+  activerecord:
+    models:
+      decidim/sinergiacrm/contact:
+        one: Contacto
+        other: Contactos
   decidim:
+    admin:
+      filters:
+        search_placeholder:
+          name_or_sinergiacrm_id_cont: Buscar %{collection} por nombre o ID de SinergiaCRM
+        sinergiacrm_contacts:
+          with_any_relationship_type:
+            label: Tipo de miembro
+          with_any_status:
+            label: Estado
+            values:
+              active: Activo
+              inactive: Inactivo
+      menu:
+        sinergiacrm: SinergiaCRM
     sinergiacrm:
+      admin:
+        contacts:
+          index:
+            empty: No hay contactos. Sincroniza con SinergiaCRM para importarlos.
+            empty_filters: No hay contactos que coincidan con los criterios de búsqueda.
+            name: Nombre
+            sinergiacrm_id: ID de SinergiaCRM
+            status: Estado
+            synced_at: Última sincronización
+            synchronize: Sincronizar
+            title: Contactos
+            view_relationships: Ver las relaciones
+          show:
+            active: Activa
+            empty: Este contacto no tiene ninguna relación.
+            end_date: Fecha de finalización
+            inactive: Inactiva
+            project: Proyecto
+            relationship_type: Tipo de miembro
+            start_date: Fecha de inicio
+            status: Estado
+            synced_at: Última sincronización
+            synchronize: Sincronizar con SinergiaCRM
+            title: 'Contacto: %{name}'
+        menu:
+          contacts: Contactos
+          projects: Proyectos
+          relationship_types: Tipos de miembro
+        projects:
+          index:
+            empty: No hay proyectos. Sincroniza con SinergiaCRM para importarlos.
+            name: Nombre
+            sinergiacrm_id: ID de SinergiaCRM
+            synced_at: Última sincronización
+            title: Proyectos
+        relationship_types:
+          index:
+            empty: No hay tipos de miembro. Sincroniza con SinergiaCRM para importarlos.
+            key: Clave
+            name: Nombre
+            synced_at: Última sincronización
+            title: Tipos de miembro
+        shared:
+          header:
+            api_disabled: La API de SinergiaCRM no está configurada, por lo que los
+              datos no se pueden sincronizar. Pide a la administración del sistema
+              que configure las credenciales de la API.
+            synchronize: Sincronizar todo con SinergiaCRM
+        status:
+          active: Activo
+          inactive: Inactivo
+        synchronizations:
+          create:
+            contact_success: La sincronización del contacto con SinergiaCRM se ha
+              iniciado. Sus datos se actualizarán en unos minutos.
+            success: La sincronización con SinergiaCRM se ha iniciado. Los datos se
+              actualizarán en unos minutos.
       login:
-        admin_access: Acceso administración
+        admin_access: Acceso de administración
         intro: Para acceder a la plataforma como participante tienes que usar tu cuenta
           de %{organization}
         log_in: Iniciar sesión con SinergiaCRM

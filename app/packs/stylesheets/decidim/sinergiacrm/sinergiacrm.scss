@@ -1,6 +1,6 @@
 /* Decidim renders external (non SVG) provider icons with an inline display:none */
 .login__omniauth-button--sinergia img.external-icon {
-  @apply h-9 w-auto p-0.5 inline-block !important;
+  @apply h-9 w-auto p-0.5 inline-block #{!important};
 }
 
 /* Login overridden with the big SinergiaCRM button */

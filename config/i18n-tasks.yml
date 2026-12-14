@@ -6,6 +6,7 @@ locales: [en]
 data:
   external:
     - "<%= Bundler.rubygems.find_name('decidim-core').first.full_gem_path %>/config/locales/%{locale}.yml"
+    - "<%= Bundler.rubygems.find_name('decidim-admin').first.full_gem_path %>/config/locales/%{locale}.yml"
 
 search:
   paths:
@@ -17,5 +18,8 @@ search:
     - "*.deface"
 
 ignore_unused:
+  - "activerecord.models.decidim/sinergiacrm/contact.*"
+  - "decidim.admin.filters.search_placeholder.name_or_sinergiacrm_id_cont"
+  - "decidim.admin.filters.sinergiacrm_contacts.*"
 
 ignore_missing:

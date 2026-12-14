@@ -1,0 +1,66 @@
+<div class="card" id="sinergiacrm-contacts">
+  <%= render "decidim/sinergiacrm/admin/shared/header", title: t(".title") %>
+  <%= admin_filter_selector(:sinergiacrm_contacts) %>
+  <% if contacts.any? %>
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th><%= sort_link(query, :sinergiacrm_id, t(".sinergiacrm_id"), default_order: :desc) %></th>
+            <th><%= sort_link(query, :name, t(".name"), default_order: :desc) %></th>
+            <th><%= t(".status") %></th>
+            <th><%= sort_link(query, :synced_at, t(".synced_at"), default_order: :desc) %></th>
+            <th><%= t("decidim.admin.actions.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% contacts.each do |contact| %>
+            <tr data-contact-id="<%= contact.id %>">
+              <td data-label="<%= t(".sinergiacrm_id") %>">
+                <%= contact.sinergiacrm_id %>
+              </td>
+              <td data-label="<%= t(".name") %>">
+                <%= link_to contact_name(contact), contact_path(contact) %>
+              </td>
+              <td data-label="<%= t(".status") %>">
+                <%= render "decidim/sinergiacrm/admin/shared/status", active: contact.active?, label: contact.active? ? t("decidim.sinergiacrm.admin.status.active") : t("decidim.sinergiacrm.admin.status.inactive") %>
+              </td>
+              <td data-label="<%= t(".synced_at") %>">
+                <%= render "decidim/sinergiacrm/admin/shared/synced_at", synced_at: contact.synced_at %>
+              </td>
+              <td data-label="<%= t("decidim.admin.actions.actions") %>" class="table-list__actions">
+                <button type="button" data-controller="dropdown" data-target="actions-contact-<%= contact.id %>" aria-label="<%= t("decidim.admin.actions.actions_label", resource: contact_name(contact)) %>">
+                  <%= icon "more-fill", class: "text-secondary" %>
+                </button>
+
+                <div class="inline-block relative">
+                  <ul id="actions-contact-<%= contact.id %>" class="dropdown dropdown__action" aria-hidden="true">
+                    <li class="dropdown__item">
+                      <%= link_to contact_path(contact), class: "dropdown__button" do %>
+                        <%= icon "eye-line" %>
+                        <%= t(".view_relationships") %>
+                      <% end %>
+                    </li>
+                    <% if allowed_to?(:sync, :sinergiacrm) %>
+                      <li class="dropdown__item">
+                        <%= link_to contact_synchronization_path(contact), method: :post, class: "dropdown__button" do %>
+                          <%= icon "refresh-line" %>
+                          <%= t(".synchronize") %>
+                        <% end %>
+                      </li>
+                    <% end %>
+                  </ul>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <%= decidim_paginate contacts %>
+  <% else %>
+    <div class="card-section p-4">
+      <p><%= ransack_params.except(:s, :reset_filters).compact_blank.present? ? t(".empty_filters") : t(".empty") %></p>
+    </div>
+  <% end %>
+</div>

@@ -6,16 +6,17 @@ module Decidim
       class Permissions < Decidim::DefaultPermissions
         def permissions
           return permission_action if permission_action.scope != :admin
-          return permission_action unless user&.admin?
+          return permission_action unless user&.admin? && user.admin_terms_accepted?
+          return permission_action unless permission_action.subject == :sinergiacrm
 
-          allow! if can_access?
+          case permission_action.action
+          when :read
+            allow!
+          when :sync
+            toggle_allow(Decidim::Sinergiacrm.api[:enabled])
+          end
 
           permission_action
-        end
-
-        def can_access?
-          permission_action.subject == :sinergiacrm &&
-            permission_action.action == :read
         end
       end
     end
