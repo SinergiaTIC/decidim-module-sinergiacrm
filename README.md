@@ -11,6 +11,7 @@ This module provides certain integrations in order to use [SinergiaCRM](https://
 - Optionally, the standard login can be replaced with a big SinergiaCRM button, keeping the email and password form available for administrators.
 - Contacts, membership types and projects are synchronized from SinergiaCRM and listed in their own section in the admin panel. Contacts can be searched, filtered and sorted.
 - The synchronization can be started from the admin panel or scheduled with a rake task.
+- Participants can be verified with their SinergiaCRM relationships, so the permissions of the components can be restricted by membership type or by project.
 
 ## Requirements
 
@@ -114,6 +115,24 @@ The task synchronizes all the organizations, so it can be scheduled, for example
 ```
 
 A single contact can be synchronized with the "Synchronize" action in the contacts list.
+
+## Verifications
+
+The module adds three verification methods based on the synchronized data:
+
+| Verification | Requirement |
+| ------------ | ----------- |
+| SinergiaCRM Membership | You must be an active member of the organization. |
+| SinergiaCRM Projects | You must be an active member of at least one of the selected projects. |
+| SinergiaCRM Membership Types | You must be an active member with at least one of the selected membership types. |
+
+Enable them for the organization in the available authorizations of the system panel.
+
+Projects and membership types are selected in the permissions of each component. Several of them can be selected. If none is selected, being an active member of the organization is enough. When an action requires both verifications, each one is checked separately.
+
+Participants must log in with SinergiaCRM to get verified, as their contact is found through that login.
+
+The relationships are checked on every action, so the changes made in SinergiaCRM apply after the next synchronization.
 
 ## Contributing
 

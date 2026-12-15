@@ -20,6 +20,50 @@ es:
               inactive: Inactivo
       menu:
         sinergiacrm: SinergiaCRM
+    authorization_handlers:
+      admin:
+        sinergiacrm_membership:
+          help:
+          - Las personas participantes inician sesión con su cuenta de SinergiaCRM
+            y su contacto debe estar sincronizado en esta organización.
+          - Deben ser miembros en activo de la organización.
+        sinergiacrm_projects:
+          help:
+          - Las personas participantes inician sesión con su cuenta de SinergiaCRM
+            y su contacto debe estar sincronizado en esta organización.
+          - Deben ser miembros en activo de al menos uno de los proyectos seleccionados
+            en los permisos.
+          - Si no se selecciona ningún proyecto, basta con ser miembro en activo de
+            la organización.
+        sinergiacrm_relationship_types:
+          help:
+          - Las personas participantes inician sesión con su cuenta de SinergiaCRM
+            y su contacto debe estar sincronizado en esta organización.
+          - Deben ser miembros en activo con al menos uno de los tipos de miembro
+            seleccionados en los permisos.
+          - Si no se selecciona ningún tipo de miembro, basta con ser miembro en activo
+            de la organización.
+      sinergiacrm_membership:
+        explanation: Verifica que eres miembro en activo de la organización.
+        fields:
+          contact_id: Contacto de SinergiaCRM
+        name: Miembros de SinergiaCRM
+      sinergiacrm_projects:
+        explanation: Verifica de qué proyectos formas parte.
+        fields:
+          contact_id: Contacto de SinergiaCRM
+          projects: Proyectos
+          projects_help: Si no se selecciona ninguno, basta con ser miembro en activo
+            de la organización.
+        name: Proyectos de SinergiaCRM
+      sinergiacrm_relationship_types:
+        explanation: Verifica qué tipo de miembro eres.
+        fields:
+          contact_id: Contacto de SinergiaCRM
+          relationship_types: Tipos de miembro
+          relationship_types_help: Si no se selecciona ninguno, basta con ser miembro
+            en activo de la organización.
+        name: Tipos de miembro de SinergiaCRM
     sinergiacrm:
       admin:
         contacts:
@@ -83,3 +127,20 @@ es:
         intro: Para acceder a la plataforma como participante tienes que usar tu cuenta
           de %{organization}
         log_in: Iniciar sesión con SinergiaCRM
+      verifications:
+        errors:
+          contact_not_found: No se ha encontrado tu contacto de SinergiaCRM. Inicia
+            sesión con tu cuenta de SinergiaCRM y vuelve a intentarlo, o contacta
+            con la organización.
+        form:
+          sinergiacrm_membership: Tu condición de miembro se verifica automáticamente
+            al iniciar sesión. Si ha cambiado desde entonces, haz clic en Enviar para
+            verificarla de nuevo.
+          sinergiacrm_projects: Tu participación en proyectos se verifica automáticamente
+            al iniciar sesión. Si te has unido a un proyecto nuevo desde entonces,
+            haz clic en Enviar para verificar de nuevo tu participación.
+          sinergiacrm_relationship_types: Tus tipos de miembro se verifican automáticamente
+            al iniciar sesión. Si han cambiado desde entonces, haz clic en Enviar
+            para verificarlos de nuevo.
+        unauthorized: Tu condición de miembro en SinergiaCRM no te permite realizar
+          esta acción.

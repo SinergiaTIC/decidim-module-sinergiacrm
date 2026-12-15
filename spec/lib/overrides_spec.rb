@@ -15,6 +15,16 @@ checksums = [
       # styles relying on its markup
       "/app/views/decidim/shared/_login_modal.html.erb" => "046844b67287472089bfc53c05892fd8"
     }
+  },
+  {
+    package: "decidim-admin",
+    files: {
+      # deface
+      "/app/views/decidim/admin/resource_permissions/edit.html.erb" => "142629c45195cfa36dc5a4350aac6a7f",
+      # script relying on its field names and on the fields it disables
+      "/app/views/decidim/admin/resource_permissions/_options_form.html.erb" => "995160c04f1cd0173e4bfb2d690bacbd",
+      "/app/packs/src/decidim/admin/subform_multi_toggler.component.js" => "4b3022e46ebee028cf7cee004649b7e8"
+    }
   }
 ]
 

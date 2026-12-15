@@ -21,6 +21,50 @@ en:
               inactive: Inactive
       menu:
         sinergiacrm: SinergiaCRM
+    authorization_handlers:
+      admin:
+        sinergiacrm_membership:
+          help:
+          - Participants log in with their SinergiaCRM account and their contact must
+            be synchronized in this organization.
+          - Participants must be active members of the organization.
+        sinergiacrm_projects:
+          help:
+          - Participants log in with their SinergiaCRM account and their contact must
+            be synchronized in this organization.
+          - Participants must be active members of at least one of the projects selected
+            in the permissions.
+          - If no project is selected, being an active member of the organization
+            is enough.
+        sinergiacrm_relationship_types:
+          help:
+          - Participants log in with their SinergiaCRM account and their contact must
+            be synchronized in this organization.
+          - Participants must be active members with at least one of the membership
+            types selected in the permissions.
+          - If no membership type is selected, being an active member of the organization
+            is enough.
+      sinergiacrm_membership:
+        explanation: Verify that you are an active member of the organization.
+        fields:
+          contact_id: SinergiaCRM contact
+        name: SinergiaCRM Membership
+      sinergiacrm_projects:
+        explanation: Verify which projects you belong to.
+        fields:
+          contact_id: SinergiaCRM contact
+          projects: Projects
+          projects_help: If none is selected, being an active member of the organization
+            is enough.
+        name: SinergiaCRM Projects
+      sinergiacrm_relationship_types:
+        explanation: Verify what type of membership you have.
+        fields:
+          contact_id: SinergiaCRM contact
+          relationship_types: Membership types
+          relationship_types_help: If none is selected, being an active member of
+            the organization is enough.
+        name: SinergiaCRM Membership Types
     sinergiacrm:
       admin:
         contacts:
@@ -84,3 +128,19 @@ en:
         intro: To access the platform as a participant you must use your %{organization}
           account
         log_in: Log in with SinergiaCRM
+      verifications:
+        errors:
+          contact_not_found: Your SinergiaCRM contact was not found. Log in with your
+            SinergiaCRM account and try again, or contact the organization.
+        form:
+          sinergiacrm_membership: Your membership is verified automatically when you
+            sign in. If your membership status has changed since then, click Send
+            to verify it again.
+          sinergiacrm_projects: Your participation in projects is verified automatically
+            when you sign in. If you have joined a new project since then, click Send
+            to verify your participation again.
+          sinergiacrm_relationship_types: Your membership types are verified automatically
+            when you sign in. If your membership types have changed since then, click
+            Send to verify them again.
+        unauthorized: Your SinergiaCRM membership does not allow you to perform this
+          action.
