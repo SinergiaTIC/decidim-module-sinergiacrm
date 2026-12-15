@@ -26,43 +26,43 @@ ca:
           help:
           - Les persones participants inicien sessió amb el seu compte de SinergiaCRM
             i el seu contacte ha d'estar sincronitzat en aquesta organització.
-          - Queden autoritzades mentre el seu contacte tingui almenys una relació
-            activa.
+          - Han de ser membres en actiu de l'organització.
         sinergiacrm_projects:
           help:
           - Les persones participants inicien sessió amb el seu compte de SinergiaCRM
             i el seu contacte ha d'estar sincronitzat en aquesta organització.
-          - Queden autoritzades mentre el seu contacte tingui una relació activa en
-            algun dels projectes configurats als permisos.
-          - Si no es configura cap projecte, n'hi ha prou amb qualsevol relació activa.
+          - Han de ser membres en actiu d'almenys un dels projectes seleccionats als
+            permisos.
+          - Si no se selecciona cap projecte, n'hi ha prou de ser membre en actiu
+            de l'organització.
         sinergiacrm_relationship_types:
           help:
           - Les persones participants inicien sessió amb el seu compte de SinergiaCRM
             i el seu contacte ha d'estar sincronitzat en aquesta organització.
-          - Queden autoritzades mentre el seu contacte tingui una relació activa d'algun
-            dels tipus de membre configurats als permisos.
-          - Si no es configura cap tipus de membre, n'hi ha prou amb qualsevol relació
-            activa.
+          - Han de ser membres en actiu amb almenys un dels tipus de membre seleccionats
+            als permisos.
+          - Si no se selecciona cap tipus de membre, n'hi ha prou de ser membre en
+            actiu de l'organització.
       sinergiacrm_membership:
-        explanation: Verifica que tens una relació activa a SinergiaCRM.
+        explanation: Verifica que ets membre en actiu de l'organització.
         fields:
           contact_id: Contacte de SinergiaCRM
         name: Membres de SinergiaCRM
       sinergiacrm_projects:
-        explanation: Verifica que participes en projectes a SinergiaCRM.
+        explanation: Verifica de quins projectes formes part.
         fields:
           contact_id: Contacte de SinergiaCRM
           projects: Projectes
-          projects_help: Si no se'n selecciona cap, n'hi ha prou amb qualsevol relació
-            activa.
+          projects_help: Si no se'n selecciona cap, n'hi ha prou de ser membre en
+            actiu de l'organització.
         name: Projectes de SinergiaCRM
       sinergiacrm_relationship_types:
-        explanation: Verifica els teus tipus de membre a SinergiaCRM.
+        explanation: Verifica quin tipus de membre ets.
         fields:
           contact_id: Contacte de SinergiaCRM
           relationship_types: Tipus de membre
-          relationship_types_help: Si no se'n selecciona cap, n'hi ha prou amb qualsevol
-            relació activa.
+          relationship_types_help: Si no se'n selecciona cap, n'hi ha prou de ser
+            membre en actiu de l'organització.
         name: Tipus de membre de SinergiaCRM
     sinergiacrm:
       admin:
@@ -133,4 +133,15 @@ ca:
           contact_not_found: No s'ha trobat el teu contacte de SinergiaCRM. Inicia
             sessió amb el teu compte de SinergiaCRM i torna-ho a provar, o contacta
             amb l'organització.
-        unauthorized: La teva relació amb SinergiaCRM no et permet fer aquesta acció.
+        form:
+          sinergiacrm_membership: La teva condició de membre es verifica automàticament
+            quan inicies sessió. Si ha canviat des de llavors, fes clic a Enviar per
+            tornar-la a verificar.
+          sinergiacrm_projects: La teva participació en projectes es verifica automàticament
+            quan inicies sessió. Si t'has unit a un projecte nou des de llavors, fes
+            clic a Enviar per tornar a verificar la teva participació.
+          sinergiacrm_relationship_types: Els teus tipus de membre es verifiquen automàticament
+            quan inicies sessió. Si han canviat des de llavors, fes clic a Enviar
+            per tornar-los a verificar.
+        unauthorized: La teva condició de membre a SinergiaCRM no et permet fer aquesta
+          acció.

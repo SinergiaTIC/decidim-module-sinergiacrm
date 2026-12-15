@@ -14,6 +14,26 @@ describe "Verifications" do
     login_as user, scope: :user
   end
 
+  {
+    "sinergiacrm_membership" => "If your membership status has changed since then, click Send to verify it again.",
+    "sinergiacrm_projects" => "If you have joined a new project since then, click Send to verify your participation again.",
+    "sinergiacrm_relationship_types" => "If your membership types have changed since then, click Send to verify them again."
+  }.each do |handler, message|
+    it "explains how #{handler} works" do
+      visit decidim_verifications.new_authorization_path(handler:)
+
+      expect(page).to have_content(message)
+    end
+  end
+
+  it "does not show the explanation to the admins who impersonate a participant" do
+    login_as create(:user, :admin, :confirmed, organization:), scope: :user
+    visit decidim_admin.new_impersonatable_user_impersonation_path(impersonatable_user_id: create(:user, :managed, organization:).id)
+
+    expect(page).to have_content("SinergiaCRM Membership")
+    expect(page).to have_no_content("verified automatically")
+  end
+
   context "when the participant has a synchronized contact" do
     before { create(:identity, user:, provider: "sinergia_crm", uid: "Contacts:#{contact.sinergiacrm_id}") }
 
@@ -74,7 +94,7 @@ describe "Verifications" do
 
       within "#authorizationModal" do
         expect(page).to have_content("Not authorized")
-        expect(page).to have_content("Your relationship with SinergiaCRM does not allow you to perform this action.")
+        expect(page).to have_content("Your SinergiaCRM membership does not allow you to perform this action.")
       end
     end
   end

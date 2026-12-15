@@ -1,0 +1,8 @@
+<%# The core also renders this form to the admins who impersonate a participant %>
+<% if handler.user == current_user %>
+  <%= cell("decidim/announcement", t(".#{handler.handler_name}"), callout_class: "warning") %>
+<% end %>
+
+<div class="form__wrapper">
+  <%= form.all_fields %>
+</div>

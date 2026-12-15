@@ -68,13 +68,13 @@ describe "Permissions" do
     end
   end
 
-  it "tells that an empty list allows any active relationship" do
+  it "tells that an empty list allows any active member" do
     visit permissions_path
 
     within ".create-permission" do
       check "SinergiaCRM Projects (Direct)"
 
-      expect(page).to have_content("If none is selected, any active relationship is enough.")
+      expect(page).to have_content("If none is selected, being an active member of the organization is enough.")
     end
   end
 

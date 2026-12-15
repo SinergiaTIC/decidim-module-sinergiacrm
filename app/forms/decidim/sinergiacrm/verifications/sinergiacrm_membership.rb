@@ -16,6 +16,10 @@ module Decidim
           Digest::SHA256.hexdigest("#{handler_name}-#{contact&.sinergiacrm_id}-#{Rails.application.secret_key_base}")
         end
 
+        def to_partial_path
+          "decidim/sinergiacrm/verifications/form"
+        end
+
         private
 
         def contact_found
@@ -27,7 +31,7 @@ module Decidim
           return @contact if defined?(@contact)
           return @contact = nil unless user
 
-          uid = Decidim::Identity.where(user:, organization: user.organization, provider: "sinergia_crm").pluck(:uid).find { |value| value.start_with?("Contacts:") }
+          uid = user.identities.where(provider: "sinergia_crm").pluck(:uid).find { |value| value.start_with?("Contacts:") }
           @contact = uid && Decidim::Sinergiacrm::Contact.find_by(organization: user.organization, sinergiacrm_id: uid.delete_prefix("Contacts:"))
         end
       end

@@ -120,15 +120,15 @@ A single contact can be synchronized with the "Synchronize" action in the contac
 
 The module adds three verification methods based on the synchronized data:
 
-| Verification | Participants are authorized when their contact has |
-| ------------ | -------------------------------------------------- |
-| SinergiaCRM Membership | At least one active relationship. |
-| SinergiaCRM Projects | An active relationship in any of the selected projects. |
-| SinergiaCRM Membership Types | An active relationship of any of the selected membership types. |
+| Verification | Requirement |
+| ------------ | ----------- |
+| SinergiaCRM Membership | You must be an active member of the organization. |
+| SinergiaCRM Projects | You must be an active member of at least one of the selected projects. |
+| SinergiaCRM Membership Types | You must be an active member with at least one of the selected membership types. |
 
 Enable them for the organization in the available authorizations of the system panel.
 
-Projects and membership types are selected in the permissions of each component. Several of them can be selected. If none is selected, any active relationship is enough. When an action requires both verifications, each one is checked separately.
+Projects and membership types are selected in the permissions of each component. Several of them can be selected. If none is selected, being an active member of the organization is enough. When an action requires both verifications, each one is checked separately.
 
 Participants must log in with SinergiaCRM to get verified, as their contact is found through that login.
 

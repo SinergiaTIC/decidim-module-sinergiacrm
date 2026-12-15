@@ -19,9 +19,9 @@ describe Decidim::Admin::AuthorizationWorkflowsController do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("SinergiaCRM Membership", "SinergiaCRM Projects", "SinergiaCRM Membership Types")
     expect(response.body).to include(
-      "Participants are authorized while their contact has at least one active relationship.",
-      "If no project is configured, any active relationship is enough.",
-      "If no membership type is configured, any active relationship is enough."
+      "Participants must be active members of the organization.",
+      "If no project is selected, being an active member of the organization is enough.",
+      "If no membership type is selected, being an active member of the organization is enough."
     )
   end
 end

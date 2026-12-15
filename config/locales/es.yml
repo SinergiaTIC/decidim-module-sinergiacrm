@@ -26,42 +26,43 @@ es:
           help:
           - Las personas participantes inician sesión con su cuenta de SinergiaCRM
             y su contacto debe estar sincronizado en esta organización.
-          - Quedan autorizadas mientras su contacto tenga al menos una relación activa.
+          - Deben ser miembros en activo de la organización.
         sinergiacrm_projects:
           help:
           - Las personas participantes inician sesión con su cuenta de SinergiaCRM
             y su contacto debe estar sincronizado en esta organización.
-          - Quedan autorizadas mientras su contacto tenga una relación activa en alguno
-            de los proyectos configurados en los permisos.
-          - Si no se configura ningún proyecto, basta con cualquier relación activa.
+          - Deben ser miembros en activo de al menos uno de los proyectos seleccionados
+            en los permisos.
+          - Si no se selecciona ningún proyecto, basta con ser miembro en activo de
+            la organización.
         sinergiacrm_relationship_types:
           help:
           - Las personas participantes inician sesión con su cuenta de SinergiaCRM
             y su contacto debe estar sincronizado en esta organización.
-          - Quedan autorizadas mientras su contacto tenga una relación activa de alguno
-            de los tipos de miembro configurados en los permisos.
-          - Si no se configura ningún tipo de miembro, basta con cualquier relación
-            activa.
+          - Deben ser miembros en activo con al menos uno de los tipos de miembro
+            seleccionados en los permisos.
+          - Si no se selecciona ningún tipo de miembro, basta con ser miembro en activo
+            de la organización.
       sinergiacrm_membership:
-        explanation: Verifica que tienes una relación activa en SinergiaCRM.
+        explanation: Verifica que eres miembro en activo de la organización.
         fields:
           contact_id: Contacto de SinergiaCRM
         name: Miembros de SinergiaCRM
       sinergiacrm_projects:
-        explanation: Verifica que participas en proyectos en SinergiaCRM.
+        explanation: Verifica de qué proyectos formas parte.
         fields:
           contact_id: Contacto de SinergiaCRM
           projects: Proyectos
-          projects_help: Si no se selecciona ninguno, basta con cualquier relación
-            activa.
+          projects_help: Si no se selecciona ninguno, basta con ser miembro en activo
+            de la organización.
         name: Proyectos de SinergiaCRM
       sinergiacrm_relationship_types:
-        explanation: Verifica tus tipos de miembro en SinergiaCRM.
+        explanation: Verifica qué tipo de miembro eres.
         fields:
           contact_id: Contacto de SinergiaCRM
           relationship_types: Tipos de miembro
-          relationship_types_help: Si no se selecciona ninguno, basta con cualquier
-            relación activa.
+          relationship_types_help: Si no se selecciona ninguno, basta con ser miembro
+            en activo de la organización.
         name: Tipos de miembro de SinergiaCRM
     sinergiacrm:
       admin:
@@ -131,4 +132,15 @@ es:
           contact_not_found: No se ha encontrado tu contacto de SinergiaCRM. Inicia
             sesión con tu cuenta de SinergiaCRM y vuelve a intentarlo, o contacta
             con la organización.
-        unauthorized: Tu relación con SinergiaCRM no te permite realizar esta acción.
+        form:
+          sinergiacrm_membership: Tu condición de miembro se verifica automáticamente
+            al iniciar sesión. Si ha cambiado desde entonces, haz clic en Enviar para
+            verificarla de nuevo.
+          sinergiacrm_projects: Tu participación en proyectos se verifica automáticamente
+            al iniciar sesión. Si te has unido a un proyecto nuevo desde entonces,
+            haz clic en Enviar para verificar de nuevo tu participación.
+          sinergiacrm_relationship_types: Tus tipos de miembro se verifican automáticamente
+            al iniciar sesión. Si han cambiado desde entonces, haz clic en Enviar
+            para verificarlos de nuevo.
+        unauthorized: Tu condición de miembro en SinergiaCRM no te permite realizar
+          esta acción.

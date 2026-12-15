@@ -21,6 +21,7 @@ ignore_unused:
   - "activerecord.models.decidim/sinergiacrm/contact.*"
   - "decidim.authorization_handlers.sinergiacrm_*"
   - "decidim.authorization_handlers.admin.sinergiacrm_*"
+  - "decidim.sinergiacrm.verifications.form.*"
   - "decidim.sinergiacrm.verifications.unauthorized"
   - "decidim.admin.filters.search_placeholder.name_or_sinergiacrm_id_cont"
   - "decidim.admin.filters.sinergiacrm_contacts.*"
